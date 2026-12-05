@@ -6,6 +6,8 @@ import Sobre from './pages/Sobre'
 import Projetos from './pages/Projetos'
 import Favoritos from './pages/Favoritos'
 import Habil from './pages/Habil'
+import logo from './assets/Aperfil.png'
+import { NavegacaoProvider } from './context/NavegacaoContext'
 import { useFavoritos } from './context/FavoritosContext'
 import {
   FolderArchive, Home, Layers3, FileText, Smartphone, User, Circle, Mail,
@@ -13,13 +15,13 @@ import {
 } from 'lucide-react'
 
 const paginas = [
-  { id: 'inicio', label: 'Início.', Icon: Home, page: <Homes /> },
-  { id: 'sobre', label: 'Sobre.', Icon: User, page: <Sobre /> },
+  { id: 'inicio', label: 'Início', Icon: Home, page: <Homes /> },
+  { id: 'sobre', label: 'Sobre', Icon: User, page: <Sobre /> },
   { id: 'projetos', label: 'Projet.', Icon: FolderArchive, page: <Projetos /> },
   { id: 'favoritos', label: 'Favor.', Icon: Star, page: <Favoritos /> },
   { id: 'habil', label: 'Habil.', Icon: Layers3, page: <Habil /> },
   { id: 'curriculo', label: 'Curríc.', Icon: FileText, page: <Curriculo /> },
-  { id: 'contacto', label: 'cont.', Icon: Smartphone, page: null }, // ainda sem página
+  { id: 'contacto', label: 'Cont.', Icon: Smartphone, page: null }, // ainda sem página
 ]
 
 function App() {
@@ -37,10 +39,19 @@ function App() {
 
   const atual = paginas.find((p) => p.id === option)
 
+  const irPara = (id) => {
+    setOption(id)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
+    <NavegacaoProvider value={{ irPara }}>
     <section>
       <nav>
-        <div><h1>Adriano</h1><p>Front-End Developer</p></div>
+        <div className='brand'>
+          <img src={logo} alt='Logótipo Adriano Miguel' />
+          <span><h1>Adriano</h1><p>Front-End Developer</p></span>
+        </div>
 
         <menu>
           {paginas.map(({ id, label, Icon }) => (
@@ -61,7 +72,7 @@ function App() {
         {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
       </button>
 
-      <section className='page'>
+      <section className='page' key={option}>
         {atual?.page}
       </section>
 
@@ -76,6 +87,7 @@ function App() {
         <div><h2>Feito por Adriano Miguel</h2></div>
       </footer>
     </section>
+    </NavegacaoProvider>
   )
 }
 

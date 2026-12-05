@@ -150,6 +150,7 @@ nav {
       border-radius: 20px;
       background: transparent;
       color: var(--text);
+      border-bottom: 1px solid transparent;
       transition: transform 0.5s ease 0s, background 0.5s ease-out;
 
 

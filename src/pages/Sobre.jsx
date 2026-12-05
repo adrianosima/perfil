@@ -1,8 +1,12 @@
 
-import '../../src/App.css';
+import '../../src/App.css'
+import { useNavegacao } from "../context/NavegacaoContext";
+import { baixarCurriculo } from "../data/baixarCurriculo";
+
 import { Circle, Download, Info, Locate, Mail, PersonStanding } from "lucide-react";
 
 export default function Sobre() {
+    const { irPara } = useNavegacao()
     return (
         <section className='contentSection color-sobre'>
             <section className='nameDescritionsBtn'>
@@ -20,9 +24,9 @@ export default function Sobre() {
                     HTML, CSS, JavasCript,React, estou em constante evolução para construir soluções web modernas responsivas e de alta qualidade.
                 </div>
                 <div className='btnDiver'>
-                    <button className='verProj'>Ver meus projetos</button>
+                    <button className='verProj' onClick={() => irPara('projetos')}>Ver meus projetos</button>
 
-                    <button className='baixarcurrico'><p>Baixar currículo</p> <Download size={15} btnIcondvclassName='' /></button>
+                    <button className='baixarcurrico' onClick={baixarCurriculo}><p>Baixar currículo</p> <Download size={15} /></button>
                 </div>
             </section>
 

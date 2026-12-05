@@ -140,3 +140,12 @@ nav menu button p { font-size: 10px; }
 .ferramentas .tecnologia-con div { display: flex; align-items: center; justify-content: center; padding: 8px; }
 .ferramentas .tecnologia-con div img { width: 100%; height: 100%; object-fit: contain; }
 :root:not([data-theme="light"]) .logo-invert { filter: invert(1); }
+
+/* ---------- Logótipo no nav + mais espaço entre nome e menu ---------- */
+nav { gap: 12px; }
+nav div.brand {
+  flex-direction: row; align-items: center; justify-content: flex-start;
+  gap: 10px; margin-right: 16px;
+}
+nav div.brand img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+nav div.brand span { display: flex; flex-direction: column; text-align: left; }

@@ -6,7 +6,7 @@ export default function Homes() {
         <section>
             <Sobre />
             <Projetos />
-            <Habil/>
+            <Habil/> 
         </section>
     )
 }
