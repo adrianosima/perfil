@@ -15,11 +15,11 @@ import {
 const paginas = [
   { id: 'inicio', label: 'Início.', Icon: Home, page: <Homes /> },
   { id: 'sobre', label: 'Sobre.', Icon: User, page: <Sobre /> },
-  { id: 'projetos', label: 'Projetos.', Icon: FolderArchive, page: <Projetos /> },
-  { id: 'favoritos', label: 'Favorito.', Icon: Star, page: <Favoritos /> },
-  { id: 'habil', label: 'Habilidades.', Icon: Layers3, page: <Habil /> },
-  { id: 'curriculo', label: 'Currículo.', Icon: FileText, page: <Curriculo /> },
-  { id: 'contacto', label: 'contacto.', Icon: Smartphone, page: null }, // ainda sem página
+  { id: 'projetos', label: 'Projet.', Icon: FolderArchive, page: <Projetos /> },
+  { id: 'favoritos', label: 'Favor.', Icon: Star, page: <Favoritos /> },
+  { id: 'habil', label: 'Habil.', Icon: Layers3, page: <Habil /> },
+  { id: 'curriculo', label: 'Curríc.', Icon: FileText, page: <Curriculo /> },
+  { id: 'contacto', label: 'cont.', Icon: Smartphone, page: null }, // ainda sem página
 ]
 
 function App() {
