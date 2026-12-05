@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FileSymlink, Folder, Square, CodeXml, Target } from "lucide-react";
+import { FileSymlink, Folder, UserRound, TrendingUp, CodeXml, Target } from "lucide-react";
 import '../../src/App.css'
 import { projetos } from '../data/projetos'
 import CardProjeto from '../components/CardProjeto'
@@ -40,7 +40,7 @@ export default function Projetos() {
 
             <div className='cards'>
                 <div className='iconCard'>
-                    <Square />  <h2>Resumo do Perfil</h2>
+                    <UserRound color="#1AA3D6" />  <h2>Resumo do Perfil</h2>
                 </div>
                 <div className='iconCard'>
                     <FileSymlink className='icon' />
@@ -59,7 +59,7 @@ export default function Projetos() {
                         <p>Dedicação e foco</p></div>
                 </div>
                 <div className="stud">
-                    <Square size={25} /><p>Sempre aprendendo, sempre evoluindo</p>
+                    <TrendingUp size={25} color="#1AA3D6" /><p>Sempre aprendendo, sempre evoluindo</p>
                 </div>
             </div>
         </section>

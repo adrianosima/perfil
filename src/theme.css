@@ -32,7 +32,7 @@ body {
 /* Navegação e rodapé */
 [data-theme="light"] nav,
 [data-theme="light"] footer {
-  background: #EAF0FBb3;
+  background: #eaf0fbdb;
   backdrop-filter: blur(8px);
 }
 
@@ -117,6 +117,7 @@ body {
   background-color: var(--primary);
   border: 1px solid var(--primary);
 }
+
 [data-theme="light"] .profissional button:hover {
   color: #FFFFFF;
   background-color: var(--primary-dark);

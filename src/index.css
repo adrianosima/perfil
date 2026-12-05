@@ -65,7 +65,7 @@ nav {
   display: flex;
   position: fixed;
   gap: 2px;
-  background: #2236713b;
+  background: #223671b9;
   color: var(--text);
   width: 100%;
   left: 0%;
@@ -87,7 +87,7 @@ nav {
 
 
   &:hover {
-    background: #0e192f8f;
+    background: #0e192fea;
     box-shadow: #2236713b;
   }
 

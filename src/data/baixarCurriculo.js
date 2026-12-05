@@ -7,4 +7,4 @@ export function baixarCurriculo() {
     document.body.appendChild(a)
     a.click()
     a.remove()
-        }
+}

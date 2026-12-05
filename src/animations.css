@@ -1,52 +1,152 @@
 /* ===== Animações simples =====
-   Importar por ÚLTIMO no main.jsx (depois de responsive.css). */
+*/
 
-@keyframes subir  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes descer { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
-@keyframes pop    { 0% { transform: scale(1); } 45% { transform: scale(1.45); } 100% { transform: scale(1); } }
-@keyframes encher { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes descer {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.45);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
 
 /* Entrada da página (re-dispara ao trocar de secção, ver key no App.jsx) */
-.page > * { animation: subir 0.5s ease both; }
+.page>* {
+  animation: subir 0.5s ease both;
+}
 
 /* Nav e rodapé entram ao carregar */
-nav { animation: descer 0.6s ease both; }
-footer { animation: subir 0.6s ease both; }
+nav {
+  animation: descer 0.6s ease both;
+}
+
+footer {
+  animation: subir 0.6s ease both;
+}
 
 /* Cards: entrada escalonada + elevação ao passar o rato */
 /* "backwards" (não "both"): senão o transform final da animação bloqueia o hover */
-.card-project, .habil, .cv-item, .tecnologia-con { animation: subir 0.5s ease backwards; }
-:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(2) { animation-delay: 0.08s; }
-:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(3) { animation-delay: 0.16s; }
-:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(4) { animation-delay: 0.24s; }
-:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(n+5) { animation-delay: 0.32s; }
+.card-project,
+.habil,
+.cv-item,
+.tecnologia-con {
+  animation: subir 0.5s ease backwards;
+}
 
-.card-project, .habil, .cards, .profissional {
+:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+:is(.card-project, .habil, .cv-item, .tecnologia-con):nth-child(n+5) {
+  animation-delay: 0.32s;
+}
+
+.card-project,
+.habil,
+.cards,
+.profissional {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.card-project:hover, .habil:hover {
+
+.card-project:hover,
+.habil:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px var(--bx);
 }
-.tecnologia-con div { transition: transform 0.25s ease; }
-.tecnologia-con:hover div { transform: scale(1.12) rotate(-4deg); }
+
+.tecnologia-con div {
+  transition: transform 0.25s ease;
+}
+
+.tecnologia-con:hover div {
+  transform: scale(1.12) rotate(-4deg);
+}
 
 /* Favoritos */
-.starBtn.ativo svg { animation: pop 0.35s ease; }
-.badge { animation: pop 0.35s ease; }
+.starBtn.ativo svg {
+  animation: pop 0.35s ease;
+}
+
+.badge {
+  animation: pop 0.35s ease;
+}
 
 /* Logótipo e botão de tema */
-nav div.brand img { transition: transform 0.4s ease; }
-nav div.brand:hover img { transform: rotate(-8deg) scale(1.1); }
-.btnDarkMod svg { transition: transform 0.5s ease; }
-.btnDarkMod:hover svg { transform: rotate(40deg); }
+nav div.brand img {
+  transition: transform 0.4s ease;
+}
+
+nav div.brand:hover img {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.btnDarkMod svg {
+  transition: transform 0.5s ease;
+}
+
+.btnDarkMod:hover svg {
+  transform: rotate(40deg);
+}
 
 /* Barras do currículo enchem ao entrar */
-.cv-bar i { transform-origin: left; animation: encher 1s ease 0.3s backwards; }
+.cv-bar i {
+  transform-origin: left;
+  animation: encher 1s ease 0.3s backwards;
+}
 
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
