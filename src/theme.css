@@ -1,0 +1,181 @@
+/* ===== MODO CLARO =====
+
+*/
+
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #FCFCFE;
+  --bg-secondary: #F4F6FD;
+  --bg-soft: #EAF0FB;
+  --primary: #4048F8;
+  --primary-dark: #3038F8;
+  --primary-light: #DCE3FA;
+  --text: #1D1F33;
+  --text-secondary: #76719E;
+  --border: #DCE3FA;
+  --bord: #E8E8F1;
+  --bx: #E8E8F180;
+  --btn-available: #16A34A;
+  --btn-available-bg: #DCFCE7;
+  --btn-available-border: #BBF7D0;
+
+  --bg-main: var(--bg-primary);
+  --text-muted: var(--text-secondary);
+  --text-subtle: var(--text-secondary);
+}
+
+/* Navegação e rodapé */
+[data-theme="light"] nav,
+[data-theme="light"] footer {
+  background: #EAF0FBb3;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] nav:hover {
+  background: #FFFFFFE6;
+  box-shadow: 0px 0px 10px var(--bx);
+}
+
+[data-theme="light"] menu button:hover {
+  border-bottom: 1px solid var(--primary);
+}
+
+/* Secção Sobre */
+[data-theme="light"] .color-sobre {
+  background: linear-gradient(32deg, var(--bg-primary), var(--bg-secondary), var(--bg-soft), #DCE3FA80);
+}
+
+/* (cores red/blue de teste do .contentSection e .nameDescritionsBtn) */
+[data-theme="light"] .contentSection {
+  background-color: transparent;
+}
+
+[data-theme="light"] .contentSection section.nameDescritionsBtn {
+  background: transparent;
+}
+
+[data-theme="light"] .olaP {
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="light"] .olaP:hover {
+  background-color: #4048F81f;
+}
+
+[data-theme="light"] .nameArea .prop {
+  color: var(--primary);
+}
+
+/* Botões do Sobre */
+[data-theme="light"] .verProj {
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+}
+
+[data-theme="light"] .btnDiver .verProj:hover {
+  background: transparent;
+  border: 1px solid var(--primary);
+}
+
+[data-theme="light"] .baixarcurrico {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+[data-theme="light"] .btnDiver .baixarcurrico:hover {
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+}
+
+/* Cartões laterais */
+[data-theme="light"] .cards {
+  background: #EAF0FBCC;
+  box-shadow: inset 0px 0px 10px #ffffff;
+}
+
+[data-theme="light"] .cards .btnDisponivel {
+  color: var(--btn-available);
+  background: var(--btn-available-bg);
+  border: 1px solid var(--btn-available-border);
+}
+
+[data-theme="light"] .stud {
+  border: 1px solid var(--border);
+}
+
+[data-theme="light"] .profissional {
+  box-shadow: inset 0px 0px 10px #ffffff;
+}
+
+[data-theme="light"] .profissional button {
+  color: #FFFFFF;
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+}
+[data-theme="light"] .profissional button:hover {
+  color: #FFFFFF;
+  background-color: var(--primary-dark);
+  border: 1px solid var(--primary-dark);
+}
+
+/* Projetos e habilidades */
+[data-theme="light"] .card-project {
+  background-color: var(--bg-secondary);
+}
+
+[data-theme="light"] .habil {
+  background-color: #EAF0FBCC;
+}
+
+[data-theme="light"] .ferramentas .tecnologia-con div {
+  background: var(--bg-secondary);
+}
+
+[data-theme="light"] .card-project .tecnologia p {
+  background-color: #E8E8F180;
+}
+
+[data-theme="light"] .section-meus button,
+[data-theme="light"] .card-project button {
+  color: var(--primary);
+}
+
+[data-theme="light"] .section-meus button:hover {
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--primary);
+}
+
+[data-theme="light"] .seta {
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1px solid var(--border);
+}
+
+[data-theme="light"] .seta:hover:not(:disabled) {
+  color: #FFFFFF;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Botão de alternar tema */
+.btnDarkMod {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="light"] .btnDarkMod {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .btnDarkMod:hover {
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
