@@ -1,366 +1,142 @@
 /* ===== RESPONSIVO + FAVORITOS =====
- */
+   Importar por ÚLTIMO no main.jsx (depois de index.css e theme.css).
+   Mobile-first: base = telemóvel, 900px+ = layout em duas colunas. */
 
-#root {
-  width: 100%;
-  padding-bottom: 56px;
-}
-
-.page {
-  padding-top: 84px;
-}
+#root { width: 100%; padding-bottom: 56px; }
+.page { padding-top: 84px; }
 
 /* ---------- Nav e rodapé centrados, sem larguras em % ---------- */
-nav,
-footer {
-  left: 0;
-  right: 0;
-  margin-inline: auto;
+nav, footer {
+  left: 0; right: 0; margin-inline: auto;
   width: min(calc(100% - 16px), 1100px);
   z-index: 10;
 }
+footer { height: auto; min-height: 40px; gap: 8px; }
 
-footer {
-  height: auto;
-  min-height: 40px;
-  gap: 8px;
-}
-
-nav div {
-  width: auto;
-  flex-shrink: 0;
-}
-
-nav menu {
-  flex: 1;
-  width: auto;
-  height: auto;
-  margin-right: 6px;
-  gap: 2px;
-}
-
+nav div { width: auto; flex-shrink: 0; }
+nav menu { flex: 1; width: auto; height: auto; margin-right: 6px; gap: 2px; }
 nav menu button {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  width: auto;
-  height: auto;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 0;
+  position: relative; flex: 1; min-width: 0; width: auto; height: auto;
+  flex-direction: column; align-items: center; gap: 2px; padding: 4px 0;
 }
-
-nav menu button .icon {
-  margin-top: 0;
-}
-
-nav menu button p {
-  font-size: 10px;
-}
+nav menu button .icon { margin-top: 0; }
+nav menu button p { font-size: 10px; }
 
 .badge {
-  position: absolute;
-  top: -2px;
-  right: 4px;
-  min-width: 14px;
-  height: 14px;
-  padding: 0 3px;
-  border-radius: 7px;
-  background: var(--cyan);
-  color: #fff;
-  font-size: 9px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute; top: -2px; right: 4px;
+  min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px;
+  background: var(--cyan); color: #fff; font-size: 9px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
 }
 
-.btnDarkMod {
-  left: 16px;
-  bottom: 64px;
-  z-index: 10;
-}
+.btnDarkMod { left: 16px; bottom: 64px; z-index: 10; }
 
 @media (min-width: 900px) {
-  nav menu button {
-    flex: none;
-    flex-direction: row;
-    gap: 6px;
-    padding: 4px 12px;
-  }
-
-  nav menu button p {
-    font-size: 12px;
-  }
+  nav menu button { flex: none; flex-direction: row; gap: 6px; padding: 4px 12px; }
+  nav menu button p { font-size: 12px; }
 }
-
 @media (max-width: 600px) {
-  footer>div:last-child {
-    display: none;
-  }
-
-  .nameAbilit p {
-    display: none;
-  }
+  footer > div:last-child { display: none; }
+  .nameAbilit p { display: none; }
 }
 
 /* ---------- Secções: coluna no telemóvel, duas colunas em 900px+ ---------- */
 .contentSection {
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  width: 100%;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: 16px;
-  gap: 16px;
+  flex-direction: column; align-items: stretch; justify-content: flex-start;
+  width: 100%; max-width: 1100px; margin-inline: auto; padding: 16px; gap: 16px;
 }
-
 @media (min-width: 900px) {
-  .contentSection {
-    flex-direction: row;
-    align-items: flex-start;
-  }
+  .contentSection { flex-direction: row; align-items: flex-start; }
 }
 
-.contentSection section.nameDescritionsBtn {
-  width: auto;
-  flex: 1;
-  min-width: 0;
-  margin: 0;
+.contentSection section.nameDescritionsBtn { width: auto; flex: 1; min-width: 0; margin: 0; }
+.contentSection > .cards,
+.contentSection > .profissional {
+  width: 100%; max-width: none; min-width: 0; height: auto; margin: 0; gap: 12px;
 }
-
-.contentSection>.cards,
-.contentSection>.profissional {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  height: auto;
-  margin: 0;
-  gap: 12px;
-}
-
 @media (min-width: 900px) {
-
-  .contentSection>.cards,
-  .contentSection>.profissional {
-    width: 300px;
-    flex-shrink: 0;
-  }
+  .contentSection > .cards,
+  .contentSection > .profissional { width: 300px; flex-shrink: 0; }
 }
-
-.cardSobre {
-  margin-top: 0;
-}
+.cardSobre { margin-top: 0; }
 
 /* Sobre */
-.description {
-  height: auto;
-  overflow: visible;
-  margin-right: 0;
-  width: 100%;
-}
-
-.btnDiver {
-  width: auto;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 12px;
-}
-
-.btnDiver button {
-  padding: 6px 14px;
-}
+.description { height: auto; overflow: visible; margin-right: 0; width: 100%; }
+.btnDiver { width: auto; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
+.btnDiver button { padding: 6px 14px; }
 
 /* Projetos / Favoritos / Habilidades */
-.area-content {
-  width: 100%;
-  min-width: 0;
-  flex: none;
-  border-right: none;
-  padding: 0;
-}
-
+.area-content { width: 100%; min-width: 0; flex: none; border-right: none; padding: 0; }
 @media (min-width: 900px) {
-  .area-content {
-    flex: 1;
-    border-right: 1px solid var(--border);
-    padding-right: 16px;
-  }
+  .area-content { flex: 1; border-right: 1px solid var(--border); padding-right: 16px; }
 }
+.area-content:only-child { border-right: none; padding-right: 0; }
 
-.area-content:only-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.section-meus {
-  padding: 0;
-  margin-left: 0;
-  align-items: center;
-}
-
-.section-meus span {
-  font-size: 12px;
-  color: var(--text-muted);
-}
+.section-meus { padding: 0; margin-left: 0; align-items: center; }
+.section-meus span { font-size: 12px; color: var(--text-muted); }
 
 .section-cards {
-  display: grid;
-  width: 100%;
-  margin-left: 0;
-  gap: 16px;
-  overflow: visible;
+  display: grid; width: 100%; margin-left: 0; gap: 16px; overflow: visible;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
 }
-
 .section-cards:has(.card-project) {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
+.card-project, .habil { width: auto; min-width: 0; }
+.card-project { padding: 8px; }
+.card-project .img-content { position: relative; height: 120px; }
+.card-project .tecnologia { flex-wrap: wrap; gap: 8px; }
+.habil progress { flex: 1; min-width: 0; width: 100%; }
 
-.card-project,
-.habil {
-  width: auto;
-  min-width: 0;
-}
-
-.card-project {
-  padding: 8px;
-}
-
-.card-project .img-content {
-  position: relative;
-  height: 120px;
-}
-
-.card-project .tecnologia {
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-
-.ferramentas .ferram-tecnologia {
-  flex-wrap: wrap;
-  justify-content: center;
-  overflow: visible;
-  margin-left: 0;
-}
-
-.ferramentas .tecnologia-con {
-  width: 64px;
-}
-
-.ferramentas .tecnologia-con div {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-}
+.ferramentas .ferram-tecnologia { flex-wrap: wrap; justify-content: center; overflow: visible; margin-left: 0; }
+.ferramentas .tecnologia-con { width: 64px; }
+.ferramentas .tecnologia-con div { width: 48px; height: 48px; border-radius: 12px; }
 
 /* ---------- Favoritos ---------- */
 .card-project .starBtn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  margin: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0c152766;
-  color: #F6F8FA;
-  cursor: pointer;
+  position: absolute; top: 8px; right: 8px; margin: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #0c152766; color: #F6F8FA; cursor: pointer;
   transition: transform 0.2s ease, color 0.2s ease;
 }
-
-.card-project .starBtn:hover {
-  transform: scale(1.15);
-}
-
-.card-project .starBtn.ativo {
-  color: var(--javascript);
-}
+.card-project .starBtn:hover { transform: scale(1.15); }
+.card-project .starBtn.ativo { color: var(--javascript); }
 
 .vazio {
-  font-size: 13px;
-  color: var(--text-muted);
-  text-align: center;
-  padding: 24px 16px;
-  border: 1px dashed var(--border);
-  border-radius: 10px;
+  font-size: 13px; color: var(--text-muted); text-align: center;
+  padding: 24px 16px; border: 1px dashed var(--border); border-radius: 10px;
 }
 
 /* ---------- Ecrã pequeno: um card por linha ---------- */
 @media (max-width: 600px) {
-  .section-cards:has(.card-project) {
-    grid-template-columns: 1fr;
-  }
+  .section-cards:has(.card-project) { grid-template-columns: 1fr; }
 }
 
 /* ---------- Tecnologias: linha única com setas ---------- */
-.carrossel {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
+.carrossel { display: flex; align-items: center; gap: 6px; }
 .ferramentas .ferram-tecnologia {
-  flex: 1;
-  min-width: 0;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  overflow-x: auto;
-  overflow-y: hidden;
-  gap: 12px;
-  margin-left: 0;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
+  flex: 1; min-width: 0; flex-wrap: nowrap; justify-content: flex-start;
+  overflow-x: auto; overflow-y: hidden; gap: 12px; margin-left: 0;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
 }
-
-.ferram-tecnologia::-webkit-scrollbar {
-  display: none;
-}
-
-.ferramentas .tecnologia-con {
-  flex: 0 0 64px;
-  scroll-snap-align: start;
-}
-
+.ferram-tecnologia::-webkit-scrollbar { display: none; }
+.ferramentas .tecnologia-con { flex: 0 0 64px; scroll-snap-align: start; }
 .seta {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--text);
-  cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
+  flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  cursor: pointer; transition: opacity 0.2s, transform 0.2s;
 }
-
-.seta[hidden] {
-  display: none;
-}
-
-.seta:hover:not(:disabled) {
-  transform: scale(1.1);
-}
-
-.seta:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
+.seta[hidden] { display: none; }
+.seta:hover:not(:disabled) { transform: scale(1.1); }
+.seta:disabled { opacity: 0.3; cursor: default; }
 
 /* ---------- Botão "Vamos Conversar" com ícone ---------- */
-.profissional button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
+.profissional button { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* ---------- Logótipos PNG (habilidades e tecnologias) ---------- */
+.habil .img-tec img { width: 40px; height: 40px; object-fit: contain; }
+.ferramentas .tecnologia-con div { display: flex; align-items: center; justify-content: center; padding: 8px; }
+.ferramentas .tecnologia-con div img { width: 100%; height: 100%; object-fit: contain; }
+:root:not([data-theme="light"]) .logo-invert { filter: invert(1); }
