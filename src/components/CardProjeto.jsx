@@ -19,10 +19,15 @@ export default function CardProjeto({ projeto }) {
             </div>
             <h3>{projeto.titulo}</h3>
             <p>{projeto.descricao}</p>
-            <div className="tecnologia">
-                {projeto.techs.map((t) => <p key={t}>{t}</p>)}
-            </div>
-            <button>Ver projeto</button>
+            {projeto.techs?.length > 0 && (
+                <div className="tecnologia">
+                    {projeto.techs.map((t) => <p key={t}>{t}</p>)}
+                </div>
+            )}
+            {projeto.nomeContacto && <p className="project-contact">Contacto: {projeto.nomeContacto}</p>}
+            {projeto.telefone
+                ? <a className="project-contact-link" href={`tel:${projeto.telefone.replace(/[^\d+]/g, '')}`}>Ligar: {projeto.telefone}</a>
+                : <button>Ver projeto</button>}
         </div>
     )
 }

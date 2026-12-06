@@ -298,6 +298,13 @@
     @media (max-width:100000px) and (min-width:665px) {
         width: 75%;
     }
+    .progressDiv{
+        display: grid;
+        column-gap: 10px;
+        row-gap:  10px;
+        grid-template-columns: repeat(2,1fr);
+        font-size: 12px;
+    }
 }
 
 .section-meus {
@@ -455,12 +462,6 @@
     }
 }
 
-progress {
-    margin-top: 0px;
-    margin-right: 4px;
-    cursor: pointer;
-}
-
 .title {
     display: flex;
     gap: 1px;
@@ -601,6 +602,112 @@ progress {
         animation: none;
         border-color: #45f745;
     }
+}
+
+.availability-container {
+    position: relative;
+}
+
+.availability-form {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 20;
+    display: grid;
+    gap: 10px;
+    width: min(340px, calc(100vw - 32px));
+    max-height: min(75vh, 620px);
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-main);
+    box-shadow: 0 12px 32px #00000066;
+}
+
+.availability-form h3,
+.availability-form label {
+    width: auto;
+}
+
+.availability-form label {
+    display: grid;
+    gap: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.availability-form input,
+.availability-form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-main);
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+.availability-form input:focus,
+.availability-form textarea:focus {
+    border-color: var(--cyan);
+}
+
+.availability-form input[type='number']::-webkit-inner-spin-button,
+.availability-form input[type='number']::-webkit-outer-spin-button {
+    height: 28px;
+    opacity: 1;
+    cursor: pointer;
+    filter: grayscale(1) brightness(1.8);
+}
+
+.availability-form input[type='number'] {
+    -moz-appearance: auto;
+}
+
+.availability-form textarea {
+    resize: vertical;
+}
+
+.availability-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid var(--text);
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--cyan);
+    cursor: pointer;
+    transition: all 1s ease-in-out;
+    font-size: 12px;
+}
+
+.availability-submit:hover {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--text);
+}
+
+.availability-feedback {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.availability-feedback.erro {
+    color: #ff8c8c;
+}
+
+.project-contact {
+    overflow-wrap: anywhere;
+}
+
+.project-contact-link {
+    color: var(--cyan);
+    font-size: 12px;
 }
 
 /*

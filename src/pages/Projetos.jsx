@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { FileSymlink, Folder, UserRound, TrendingUp, CodeXml, Target } from "lucide-react";
 import '../../src/App.css'
 import { projetos } from '../data/projetos'
+import { obterProjetosDisponiveis } from '../data/projetosDisponiveis'
 import CardProjeto from '../components/CardProjeto'
 
 function useEcraPequeno() {
@@ -18,21 +19,35 @@ function useEcraPequeno() {
 
 export default function Projetos() {
     const [verTodos, setVerTodos] = useState(false)
+    const [dadosDisponiveis, setDadosDisponiveis] = useState(obterProjetosDisponiveis)
     const pequeno = useEcraPequeno()
-    const limite = pequeno ? 1 : 3          // ecrã pequeno: só 1 card
-    const visiveis = verTodos ? projetos : projetos.slice(0, limite)
+    const todosProjetos = [...dadosDisponiveis.projetos, ...projetos]
+    const limite = pequeno ? 1 : 3
+    const visiveis = verTodos ? todosProjetos : todosProjetos.slice(0, limite)
+
+    useEffect(() => {
+        if (dadosDisponiveis.projetos.length === 0) return undefined
+
+        const proximaExpiracao = Math.min(...dadosDisponiveis.projetos.map((projeto) => projeto.expiraEm))
+        const temporizador = window.setTimeout(() => {
+            setDadosDisponiveis(obterProjetosDisponiveis())
+        }, Math.min(proximaExpiracao - Date.now(), 2_147_483_647))
+
+        return () => window.clearTimeout(temporizador)
+    }, [dadosDisponiveis.projetos])
 
     return (
         <section className='contentSection color-project'>
             <section className="area-content">
                 <div className="section-meus">
                     <p><Folder size={20} color="#1AA3D6" /><p>Meus Projetos</p></p>
-                    {projetos.length > limite && (
+                    {todosProjetos.length > limite && (
                         <button onClick={() => setVerTodos((v) => !v)}>
                             {verTodos ? 'Ver menos' : 'Ver todos'}
                         </button>
                     )}
                 </div>
+                {dadosDisponiveis.erro && <p className='vazio' role='alert'>{dadosDisponiveis.erro}</p>}
                 <section className="section-cards">
                     {visiveis.map((p) => <CardProjeto key={p.id} projeto={p} />)}
                 </section>
@@ -45,7 +60,7 @@ export default function Projetos() {
                 <div className='iconCard'>
                     <FileSymlink className='icon' />
                     <div>
-                        <h3>{projetos.length}</h3>
+                        <h3>{todosProjetos.length}</h3>
                         <p>Projetos</p>
                     </div>
                 </div>
