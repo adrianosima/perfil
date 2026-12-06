@@ -6,11 +6,12 @@ import Sobre from './pages/Sobre'
 import Projetos from './pages/Projetos'
 import Favoritos from './pages/Favoritos'
 import Habil from './pages/Habil'
+import Perfil from './pages/Perfil'
 import logo from './assets/Aperfil.png'
 import { NavegacaoProvider } from './context/NavegacaoContext'
 import { useFavoritos } from './context/FavoritosContext'
 import {
-  FolderArchive, Home, Layers3, FileText, Smartphone, User, Circle, Mail,
+  FolderArchive, Home, Layers3, FileText, Smartphone, User, Circle, CircleUserRound, Mail,
   Send, FolderGit, ChartArea, Star, Sun, Moon
 } from 'lucide-react'
 
@@ -21,8 +22,8 @@ const paginas = [
   { id: 'favoritos', label: 'Favor.', Icon: Star, page: <Favoritos /> },
   { id: 'habil', label: 'Habil.', Icon: Layers3, page: <Habil /> },
   { id: 'curriculo', label: 'Curríc.', Icon: FileText, page: <Curriculo /> },
-  { id: 'contacto', label: 'Cont.', Icon: Smartphone, page: null }, // ainda sem página
-]
+  { id: 'perfil', label: 'Perf.', Icon: CircleUserRound, page: <Perfil /> },
+] 
 
 function App() {
   const [option, setOption] = useState('inicio')
@@ -79,7 +80,7 @@ function App() {
       <footer>
         <div className='nameAbilit'><h1>Adriano Miguel</h1><Circle size={8} className='icon' /><p>Front-End Developer</p></div>
         <div className='social'>
-          <a href=""><FolderGit size={15} /></a>
+            <a href="https://github.com/repos" target='blank'><FolderGit size={15} /></a>
           <a href=""><ChartArea size={15} /></a>
           <a href=""><Send size={15} /></a>
           <a href=""><Mail size={15} /></a>

@@ -298,11 +298,12 @@
     @media (max-width:100000px) and (min-width:665px) {
         width: 75%;
     }
-    .progressDiv{
+
+    .progressDiv {
         display: grid;
         column-gap: 10px;
-        row-gap:  10px;
-        grid-template-columns: repeat(2,1fr);
+        row-gap: 10px;
+        grid-template-columns: repeat(2, 1fr);
         font-size: 12px;
     }
 }
@@ -609,15 +610,16 @@
 }
 
 .availability-form {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    z-index: 20;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1000;
     display: grid;
     gap: 10px;
     width: min(340px, calc(100vw - 32px));
     max-height: min(75vh, 620px);
     overflow-y: auto;
+    transform: translate(-50%, -50%);
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 10px;

@@ -136,7 +136,12 @@ nav div.brand:hover img {
 }
 
 /* Barras do currículo enchem ao entrar */
-.cv-bar i {
+.cv-bar::-webkit-progress-value {
+  transform-origin: left;
+  animation: encher 1s ease 0.3s backwards;
+}
+
+.cv-bar::-moz-progress-bar {
   transform-origin: left;
   animation: encher 1s ease 0.3s backwards;
 }

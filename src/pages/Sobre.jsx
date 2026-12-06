@@ -1,9 +1,10 @@
 
 import '../../src/App.css'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavegacao } from "../context/NavegacaoContext";
 import { baixarCurriculo } from "../data/baixarCurriculo";
-import { guardarProjetoDisponivel } from '../data/projetosDisponiveis'
+import { registarAgendamento } from '../data/agendamentos'
 
 import { Circle, Download, Info, Locate, Mail, PersonStanding, Send } from "lucide-react";
 
@@ -13,12 +14,16 @@ export default function Sobre() {
     const [erroFormulario, setErroFormulario] = useState('')
     const [mensagemSucesso, setMensagemSucesso] = useState('')
     const disponibilidadeRef = useRef(null)
+    const formularioRef = useRef(null)
 
     useEffect(() => {
         if (!formularioAberto) return undefined
 
         function fecharAoClicarFora(event) {
-            if (!disponibilidadeRef.current?.contains(event.target)) {
+            if (
+                !disponibilidadeRef.current?.contains(event.target) &&
+                !formularioRef.current?.contains(event.target)
+            ) {
                 setFormularioAberto(false)
             }
         }
@@ -44,7 +49,7 @@ export default function Sobre() {
             return
         }
 
-        const resultado = guardarProjetoDisponivel(dados, dias)
+        const resultado = registarAgendamento(dados, dias)
         if (resultado.erro) {
             setErroFormulario(resultado.erro)
             return
@@ -53,7 +58,7 @@ export default function Sobre() {
         formulario.reset()
         setFormularioAberto(false)
         setErroFormulario('')
-        setMensagemSucesso('Projeto cadastrado e disponível na página de projetos.')
+        setMensagemSucesso('Cadastro realizado. O projeto está em Perfil, nos agendamentos.')
     }
 
     return (
@@ -62,15 +67,15 @@ export default function Sobre() {
                 <p className='olaP'>Olá eu sou</p>
                 <div className='nameArea'>
                     <div className='nomeContent'>
-                        <h1>Adriano <p>Miguel</p></h1>
+                        <h1>Adriano <span>Miguel</span></h1>
                         <p className='prop'>Front-End Developer</p>
                     </div>
                     <div className='img'>
                     </div>
                 </div>
                 <div className='description'>
-                    Sou estudante de Matemática e desenvolvedor Front-End em formação. Tenho conhecimento em:
-                    HTML, CSS, JavasCript,React, estou em constante evolução para construir soluções web modernas responsivas e de alta qualidade.
+                    Sou estudante de Matemática e desenvolvedor Front-End em formação. Tenho conhecimento em
+                    HTML, CSS, JavaScript e React. Estou em constante evolução para construir soluções web modernas, responsivas e de alta qualidade.
                 </div>
                 <div className='btnDiver'>
                     <button className='verProj' onClick={() => irPara('projetos')}>Ver meus projetos</button>
@@ -93,7 +98,7 @@ export default function Sobre() {
                 </div>
                 <div className='iconCard'>
                     <Mail className='icon' /><div><h3>E-mail</h3>
-                        <a className='linkEmail'>adrianomiguelsimao2@gmail.com</a></div>
+                        <a className='linkEmail' href='adrianomiguelsimao2@gmail.com'>adrianomiguelsimao2@gmail.com</a></div>
                 </div>
                 <div className='iconCard'>
                     <PersonStanding className='icon' /><div><h3>Disponível  para</h3>
@@ -114,8 +119,8 @@ export default function Sobre() {
                         <Circle size={12} className='iconCircle' /><p>Disponível</p>
                     </button>
                     {mensagemSucesso && <p className='availability-feedback' role='status'>{mensagemSucesso}</p>}
-                    {formularioAberto && (
-                        <form id='formulario-projeto' className='availability-form' onSubmit={cadastrarProjeto}>
+                    {formularioAberto && createPortal(
+                        <form ref={formularioRef} id='formulario-projeto' className='availability-form' onSubmit={cadastrarProjeto}>
                             <h3>Cadastrar projecto</h3>
                             <label>
                                 Nome do projecto
@@ -141,7 +146,8 @@ export default function Sobre() {
                             <button className='availability-submit' type='submit'>
                                 Cadastrar projecto <Send size={16} aria-hidden='true' />
                             </button>
-                        </form>
+                        </form>,
+                        document.body
                     )}
                 </div>
             </div>

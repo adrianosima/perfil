@@ -43,7 +43,9 @@ export default function Curriculo() {
                         {habilidades.map(({ nome, valor }) => (
                             <li key={nome}>
                                 <div><span>{nome}</span><span>{valor}%</span></div>
-                                <div className="cv-bar"><i style={{ width: `${valor}%` }} /></div>
+                                <progress className="cv-bar" value={valor} max="100" aria-label={`Nível de ${nome}`}>
+                                    {valor}%
+                                </progress>
                             </li>
                         ))}
                     </ul>
@@ -70,14 +72,14 @@ export default function Curriculo() {
                             <h3>Matemática</h3>
                             <span>Ensino superior · Em curso</span>
                         </div>
-                        <div className="cv-item">
-                            <h3>Curso de Informática</h3>
-                            <span>Centro Profissional do Cazenga · Angola</span>
-                        </div>
                     </section>
 
                     <section>
                         <h2><BookOpen size={16} /> Cursos</h2>
+                        <div className="cv-item">
+                            <h3>Curso de Informática</h3>
+                            <span>Centro Profissional do Cazenga · Angola</span>
+                        </div>
                         <div className="cv-item">
                             <h3>HTML e CSS</h3>
                             <span>Gustavo Guanabara · Curso em Vídeo</span>

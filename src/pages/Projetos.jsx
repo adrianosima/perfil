@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { FileSymlink, Folder, UserRound, TrendingUp, CodeXml, Target } from "lucide-react";
 import '../../src/App.css'
 import { projetos } from '../data/projetos'
-import { obterProjetosDisponiveis } from '../data/projetosDisponiveis'
 import CardProjeto from '../components/CardProjeto'
 
 function useEcraPequeno() {
@@ -19,22 +18,10 @@ function useEcraPequeno() {
 
 export default function Projetos() {
     const [verTodos, setVerTodos] = useState(false)
-    const [dadosDisponiveis, setDadosDisponiveis] = useState(obterProjetosDisponiveis)
     const pequeno = useEcraPequeno()
-    const todosProjetos = [...dadosDisponiveis.projetos, ...projetos]
+    const todosProjetos = projetos
     const limite = pequeno ? 1 : 3
     const visiveis = verTodos ? todosProjetos : todosProjetos.slice(0, limite)
-
-    useEffect(() => {
-        if (dadosDisponiveis.projetos.length === 0) return undefined
-
-        const proximaExpiracao = Math.min(...dadosDisponiveis.projetos.map((projeto) => projeto.expiraEm))
-        const temporizador = window.setTimeout(() => {
-            setDadosDisponiveis(obterProjetosDisponiveis())
-        }, Math.min(proximaExpiracao - Date.now(), 2_147_483_647))
-
-        return () => window.clearTimeout(temporizador)
-    }, [dadosDisponiveis.projetos])
 
     return (
         <section className='contentSection color-project'>
@@ -47,7 +34,6 @@ export default function Projetos() {
                         </button>
                     )}
                 </div>
-                {dadosDisponiveis.erro && <p className='vazio' role='alert'>{dadosDisponiveis.erro}</p>}
                 <section className="section-cards">
                     {visiveis.map((p) => <CardProjeto key={p.id} projeto={p} />)}
                 </section>
