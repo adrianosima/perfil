@@ -1,5 +1,5 @@
 /* ===== Mini janela do projeto =====
-   O card é a referência (position: relative); a janela é absolute dentro dele. */
+ */
 .card-project {
   position: relative;
   cursor: pointer;

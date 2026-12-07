@@ -44,6 +44,39 @@
   --accent: var(--primary);
 }
 
+[data-theme="light"] .cv {
+  --surface: #fff;
+  --panel: #C6D6E7;
+  --accent: #486AF5;
+  --text: #0C1527;
+  --text-secondary: #142747;
+  --text-muted: #4b5873;
+  --border: #9FABC4;
+  --bx: transparent;
+  box-shadow: none;
+}
+
+[data-theme="light"] .cv-main h2 {
+  color: #486AF5;
+}
+
+[data-theme="light"] .cv-item {
+  border-left-color: #486AF5;
+}
+
+[data-theme="light"] .cv-item:hover {
+  background-color: #486AF51f;
+  border-color: #486AF5;
+  box-shadow: none;
+}
+
+[data-theme="light"] .cv-chips span,
+[data-theme="light"] .cv-main .cv-chips span {
+  background: #486AF51f;
+  color: #142747;
+  border-color: #9FABC4;
+}
+
 .cv-side {
   display: flex;
   flex-direction: column;
