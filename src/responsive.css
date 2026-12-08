@@ -83,8 +83,8 @@ nav menu button p { font-size: 10px; }
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
 .card-project, .habil { width: auto; min-width: 0; }
-.card-project { padding: 8px; }
-.card-project .img-content { position: relative; height: 120px; }
+.card-project { min-height: 350px; height: auto; padding: 8px; }
+.card-project .img-content { position: relative; height: 120px; flex-basis: 120px; }
 .card-project .tecnologia { flex-wrap: wrap; gap: 8px; }
 .habil progress { flex: 1; min-width: 0; width: 100%; }
 

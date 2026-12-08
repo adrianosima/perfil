@@ -11,10 +11,10 @@ import vscodeImg from '../assets/vscode.png'
 
 const logos = { HTML: htmlImg, CSS3: cssImg, JavaScript: jsImg, React: reactImg }
 const dados = [
-    { nome: 'HTML', valor: 88.12 },
-    { nome: 'CSS3', valor: 80.34 },
-    { nome: 'JavaScript', valor: 79.14 },
-    { nome: 'React', valor: 70.42 },
+    { nome: 'HTML', valor: 88.12, cor: '#E34F26' },
+    { nome: 'CSS3', valor: 80.34, cor: '#1572B6' },
+    { nome: 'JavaScript', valor: 79.14, cor: '#F7DF1E' },
+    { nome: 'React', valor: 70.42, cor: '#61DAFB' },
 ]
 const habilidades = dados.map((h) => ({ ...h, img: logos[h.nome] }))
 
@@ -53,25 +53,35 @@ export default function Habil() {
         <section className='contentSection color-project margin-bottom'>
             <section className="area-content">
                 <div className="section-meus">
-                    <p><Star size={20} color="#1AA3D6" /><span>Minhas Habilidades</span></p>
+                    <div className="section-meus-heading">
+                        <span className="section-meus-icon" aria-hidden="true">
+                            <Star size={18} strokeWidth={2.5} />
+                        </span>
+                        <h2>Minhas Habilidades</h2>
+                    </div>
                     <button>Ver todos </button>
                 </div>
                 <section className="section-cards">
-                    {habilidades.map(({ nome, valor, img }) => (
+                    {habilidades.map(({ nome, valor, img, cor }) => (
                         <div className="habil" key={nome}>
                             <div className="img-tec">
                                 <img src={img} alt={`Logótipo ${nome}`} />
                             </div>
                             <label>{nome}</label>
                             <div className="progressDiv">
-                                <progress value={valor} max={100}>{valor}%</progress><p>{valor}%</p>
+                                <progress value={valor} max={100} style={{ accentColor: cor }}>{valor}%</progress><p>{valor}%</p>
                             </div>
                         </div>
                     ))}
                 </section>
                 <section className="ferramentas">
                     <div className="section-meus">
-                        <p><Wrench size={20} color="#1AA3D6" /><span>Tecnologias e Ferramentas</span></p>
+                        <div className="section-meus-heading">
+                            <span className="section-meus-icon" aria-hidden="true">
+                                <Wrench size={18} strokeWidth={2.5} />
+                            </span>
+                            <h2>Tecnologias e Ferramentas</h2>
+                        </div>
                     </div>
                     <div className="carrossel">
                         <button className="seta" aria-label="Anterior" hidden={pos.inicio && pos.fim}

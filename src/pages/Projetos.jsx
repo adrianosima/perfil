@@ -27,7 +27,12 @@ export default function Projetos() {
         <section className='contentSection color-project'>
             <section className="area-content">
                 <div className="section-meus">
-                    <p><Folder size={20} color="#1AA3D6" /><p>Meus Projetos</p></p>
+                    <div className="section-meus-heading">
+                        <span className="section-meus-icon" aria-hidden="true">
+                            <Folder size={18} strokeWidth={2.5} />
+                        </span>
+                        <h2>Meus Projetos</h2>
+                    </div>
                     {todosProjetos.length > limite && (
                         <button onClick={() => setVerTodos((v) => !v)}>
                             {verTodos ? 'Ver menos' : 'Ver todos'}
@@ -41,7 +46,7 @@ export default function Projetos() {
 
             <div className='cards'>
                 <div className='iconCard'>
-                    <UserRound color="#1AA3D6" />  <h2>Resumo do Perfil</h2>
+                    <UserRound color="#1AA3D6" /><h2>Resumo do Perfil</h2>
                 </div>
                 <div className='iconCard'>
                     <FileSymlink className='icon' />

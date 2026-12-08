@@ -2,15 +2,23 @@ import { Info, Star } from 'lucide-react'
 import '../popover.css'
 import { useFavoritos } from '../context/FavoritosContext'
 import { usePopover } from '../hooks/usePopover'
+import cardRelogio from '../assets/card-relogio.png'
+import quizCapa from '../assets/quiz-capa.png'
+
+const imagensProjetos = {
+    'card-relogio.png': cardRelogio,
+    'quiz-capa.png': quizCapa,
+}
 
 export default function CardProjeto({ projeto }) {
     const { isFav, toggle } = useFavoritos()
     const [aberto, setAberto] = usePopover()
     const fav = isFav(projeto.id)
+    const imagem = projeto.img ? imagensProjetos[projeto.img] : null
 
     // Cliques nos botões (estrela, "Ver projeto") não abrem a janela
     const abrir = (e) => {
-        if (e.target.closest('button')) return
+        if (e.target.closest('button, a')) return
         setAberto((v) => !v)
     }
     const teclado = (e) => {
@@ -23,12 +31,20 @@ export default function CardProjeto({ projeto }) {
     return (
         <div
             className={`card-project ${aberto ? 'aberto' : ''}`}
+            title={projeto.descricao}
             onClick={abrir}
             onKeyDown={teclado}
             tabIndex={0}
             aria-expanded={aberto}
         >
             <div className="img-content">
+                {imagem && (
+                    <img
+                        src={imagem}
+                        alt={`Prévia do projeto ${projeto.titulo}`}
+                        className="card-project-image"
+                    />
+                )}
                 <button
                     className={`starBtn ${fav ? 'ativo' : ''}`}
                     aria-pressed={fav}
@@ -39,11 +55,17 @@ export default function CardProjeto({ projeto }) {
                 </button>
             </div>
             <h3>{projeto.titulo}</h3>
-            <p>{projeto.descricao}</p>
+            <p className="project-description">
+                {projeto.descricao}
+            </p>
             <div className="tecnologia">
                 {projeto.techs.map((t) => <p key={t}>{t}</p>)}
             </div>
-            <button>Ver projeto</button>
+            {projeto.link && (
+                <a className="project-link" href={projeto.link} target="_blank" rel="noopener noreferrer">
+                    Ver projeto
+                </a>
+            )}
 
             {aberto && (
                 <div className="proj-pop" role="dialog" aria-label={`Informações de ${projeto.titulo}`}>

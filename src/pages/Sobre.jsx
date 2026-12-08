@@ -144,7 +144,7 @@ export default function Sobre() {
                             </label>
                             {erroFormulario && <p className='availability-feedback erro' role='alert'>{erroFormulario}</p>}
                             <button className='availability-submit' type='submit'>
-                                Cadastrar projecto <Send size={16} aria-hidden='true' />
+                                Enviar<Send size={16} aria-hidden='true' />
                             </button>
                         </form>,
                         document.body
