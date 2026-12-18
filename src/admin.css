@@ -48,15 +48,19 @@
 .admin-filtros button.ativo { background: var(--cyan); border-color: var(--cyan); color: #fff; }
 
 /* Cartões dos agendamentos */
-.admin-item { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 12px; background: var(--bg-secondary, var(--surface)); transition: border-color 0.3s ease, transform 0.3s ease; }
-.admin-item:hover { border-color: var(--cyan); transform: translateX(3px); }
+.admin-item { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 12px; background: var(--bg-secondary, var(--surface)); transition: border-color 0.3s ease, transform 0.3s ease; }
+.admin-item:hover { z-index: 2; border-color: var(--cyan); transform: translateX(3px); }
 .admin-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .admin-item h2 { font-size: clamp(15px, 0.5vw + 13px, 17px); overflow-wrap: anywhere; }
+.admin-item-projeto { position: relative; min-width: 0; }
+.admin-item-titulo { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.admin-item-titulo:hover { color: var(--cyan); }
+.admin-item-titulo:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
 .admin-estado { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
 .admin-estado.novo { color: #EFD135; background: #EFD13522; }
 .admin-estado.contactado { color: var(--cyan); background: #1AA3D622; }
 .admin-estado.concluido { color: #16A34A; background: #16A34A22; }
-.admin-desc { font-size: 13px; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+.admin-desc-popover { position: absolute; top: 100%; left: 0; z-index: 10; width: min(440px, calc(100vw - 48px)); max-height: min(320px, 60vh); overflow: auto; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-secondary, var(--surface)); box-shadow: 0 8px 28px var(--bx); color: var(--text-secondary); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
 .admin-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .admin-acoes select { width: auto; cursor: pointer; }
 .admin-vazio { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted); font-size: 13px; }

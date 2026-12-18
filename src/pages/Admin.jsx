@@ -45,6 +45,7 @@ function Painel({ sair }) {
     const [busca, setBusca] = useState('')
     const [filtro, setFiltro] = useState('todos')
     const [apagar, setApagar] = useState(null)
+    const [descricaoAberta, setDescricaoAberta] = useState(null)
     const agora = Date.now()
     const info = (a) => {
         const fim = adicionarDiasUteis(a.criadoEm, a.dias)
@@ -109,10 +110,29 @@ function Painel({ sair }) {
                 return (
                     <article className="admin-item" key={a.id}>
                         <div className="admin-item-topo">
-                            <h2>{a.titulo}</h2>
+                            <div
+                                className="admin-item-projeto"
+                                onMouseLeave={() => setDescricaoAberta((id) => id === a.id ? null : id)}
+                            >
+                                <h2>
+                                    <button
+                                        className="admin-item-titulo"
+                                        type="button"
+                                        aria-expanded={descricaoAberta === a.id}
+                                        aria-controls={`admin-desc-${a.id}`}
+                                        onClick={() => setDescricaoAberta((id) => id === a.id ? null : a.id)}
+                                    >
+                                        {a.titulo}
+                                    </button>
+                                </h2>
+                                {descricaoAberta === a.id && (
+                                    <div className="admin-desc-popover" id={`admin-desc-${a.id}`}>
+                                        {a.descricao || 'Sem descrição registada.'}
+                                    </div>
+                                )}
+                            </div>
                             <span className={`admin-estado ${estadoDe(a)}`}>{ESTADOS[estadoDe(a)]}</span>
                         </div>
-                        <p className="admin-desc">{a.descricao || 'Sem descrição registada.'}</p>
                         <dl className="admin-campos">
                             <div><dt>Dias úteis para criação</dt><dd>{a.dias} {a.dias === 1 ? 'dia útil' : 'dias úteis'} · {ativo ? 'prazo até' : 'terminou em'} {fim.toLocaleDateString('pt-PT')}</dd></div>
                             <div><dt>Nome do utilizador</dt><dd>{a.nomeContacto}</dd></div>

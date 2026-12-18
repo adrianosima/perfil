@@ -82,7 +82,7 @@ function App() {
       <footer>
         <div className='nameAbilit'><h1>Adriano Miguel</h1><Circle size={8} className='icon' /><p>Front-End Developer</p></div>
         <div className='social'>
-            <a href="https://github.com/repos" target='blank'><FolderGit size={15} /></a>
+            <a href="https://github.com/adrianosima?tab=repositories" target='blank'><FolderGit size={15} /></a>
           <a href=""><ChartArea size={15} /></a>
           <a href=""><Send size={15} /></a>
           <a href=""><Mail size={15} /></a>

@@ -15,10 +15,21 @@ export function listarAgendamentos() {
 }
 
 export function registarAgendamento({ titulo, descricao, nomeContacto, telefone, email }, dias) {
-    gravar([...listarAgendamentos(), {
+    const agendamento = {
         id: Date.now(), titulo, descricao, nomeContacto, telefone, email, dias,
         criadoEm: new Date().toISOString(), estado: 'novo',
-    }])
+    }
+
+    try {
+        localStorage.setItem(CHAVE, JSON.stringify([...listarAgendamentos(), agendamento]))
+        return { agendamento, erro: null }
+    } catch (erro) {
+        console.error('Não foi possível registar o agendamento.', erro)
+        return {
+            agendamento: null,
+            erro: 'Não foi possível guardar o agendamento neste navegador.',
+        }
+    }
 }
 
 export const atualizarEstado = (id, estado) =>
