@@ -17,10 +17,10 @@ export const projetos = [
     },
     {
         id: 3,
-        titulo: 'Music App 3',
-        descricao: 'Plataforma de música com playlists, busca e reprodução de faixas.',
+        titulo: 'Music App',
+        descricao: 'Mini-plataforma de musica que permite, reproduzir musicas, pausar e mudar de musica',
         link: '',
         img: 'card-music.png',
-        techs: ['HTML', 'JavaScript', 'React'],
+        techs: ['HTML', 'CSS' ,'JavaScript'],
     },
 ]

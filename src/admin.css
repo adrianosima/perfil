@@ -1,0 +1,75 @@
+/* ===== Administrador ===== */
+.admin-page { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 860px; margin-inline: auto; padding: 16px; }
+.admin-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.admin-topo h1 { display: flex; align-items: center; gap: 8px; font-size: clamp(18px, 1.5vw + 12px, 24px); color: var(--cyan); }
+
+.admin-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 14px;
+  border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  background: var(--cyan); color: #fff; border: 1px solid var(--cyan); transition: all 0.3s ease;
+}
+.admin-btn:hover:not(:disabled) { background: transparent; color: var(--cyan); }
+.admin-btn.sec { background: transparent; color: var(--text); border-color: var(--border); }
+.admin-btn.sec:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.admin-btn.perigo { background: #ff8c8c22; color: #ff8c8c; border-color: #ff8c8c66; }
+.admin-btn:disabled { opacity: 0.4; cursor: default; }
+
+.admin-aviso { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); background: #EFD13522; border: 1px solid #EFD13566; }
+.admin-aviso svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Entrada com PIN */
+.admin-entrada {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 380px; margin: 20px auto;
+  padding: 28px 22px; border: 1px solid var(--border); border-radius: 16px; text-align: center;
+  background: var(--bg-secondary, var(--surface)); box-shadow: 0 0 20px var(--bx);
+}
+.admin-entrada h1 { font-size: 20px; }
+.admin-entrada p { font-size: 13px; color: var(--text-secondary); }
+.admin-cadeado { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: var(--primary); color: #fff; box-shadow: 0 6px 18px var(--bx); }
+.admin-entrada input, .admin-busca input, .admin-acoes select {
+  width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg-main); color: var(--text); font: inherit; font-size: 13px; outline: none;
+}
+.admin-entrada input:focus, .admin-busca input:focus, .admin-acoes select:focus { border-color: var(--cyan); }
+.admin-entrada .admin-btn { width: 100%; }
+.admin-erro { font-size: 12px; color: #ff8c8c; }
+
+/* Estatísticas e barra */
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.admin-stats div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft, var(--panel)); transition: transform 0.25s ease, border-color 0.25s ease; }
+.admin-stats div:hover { transform: translateY(-3px); border-color: var(--cyan); }
+.admin-stats strong { font-size: clamp(22px, 2vw + 10px, 28px); color: var(--cyan); }
+.admin-stats span { font-size: 12px; color: var(--text-muted); }
+.admin-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.admin-busca { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+.admin-filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.admin-filtros button { padding: 7px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; background: transparent; border: 1px solid var(--border); transition: all 0.25s ease; }
+.admin-filtros button:hover { border-color: var(--cyan); }
+.admin-filtros button.ativo { background: var(--cyan); border-color: var(--cyan); color: #fff; }
+
+/* Cartões dos agendamentos */
+.admin-item { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 12px; background: var(--bg-secondary, var(--surface)); transition: border-color 0.3s ease, transform 0.3s ease; }
+.admin-item:hover { border-color: var(--cyan); transform: translateX(3px); }
+.admin-item-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admin-item h2 { font-size: clamp(15px, 0.5vw + 13px, 17px); overflow-wrap: anywhere; }
+.admin-estado { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.admin-estado.novo { color: #EFD135; background: #EFD13522; }
+.admin-estado.contactado { color: var(--cyan); background: #1AA3D622; }
+.admin-estado.concluido { color: #16A34A; background: #16A34A22; }
+.admin-desc { font-size: 13px; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+.admin-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.admin-acoes select { width: auto; cursor: pointer; }
+.admin-vazio { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted); font-size: 13px; }
+
+/* Botão discreto no rodapé */
+.btnAdmin { background: transparent; color: var(--text); cursor: pointer; display: flex; align-items: center; opacity: 0.6; transition: opacity 0.2s, transform 0.2s; }
+.btnAdmin:hover { opacity: 1; transform: scale(1.15); }
+
+@media (max-width: 600px) { .admin-btn { flex: 1; } .admin-acoes select { flex: 1; } }
+
+/* Campos do card (dias úteis, utilizador, número, e-mail) */
+.admin-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.admin-campos div { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft, var(--panel)); }
+.admin-campos dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+.admin-campos dd { font-size: 13px; overflow-wrap: anywhere; }
+.admin-campos a { color: var(--cyan); }

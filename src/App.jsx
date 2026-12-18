@@ -7,12 +7,13 @@ import Projetos from './pages/Projetos'
 import Favoritos from './pages/Favoritos'
 import Habil from './pages/Habil'
 import Perfil from './pages/Perfil'
+import Admin from './pages/Admin'
 import logo from './assets/Aperfil.png'
 import { NavegacaoProvider } from './context/NavegacaoContext'
 import { useFavoritos } from './context/FavoritosContext'
 import {
-  FolderArchive, Home, Layers3, FileText, Smartphone, User, Circle, CircleUserRound, Mail,
-  Send, FolderGit, ChartArea, Star, Sun, Moon
+  FolderArchive, Home, Layers3, FileText, User, Circle, CircleUserRound, Mail,
+  Send, FolderGit, ChartArea, Star, Sun, Moon, LockKeyhole
 } from 'lucide-react'
 
 const paginas = [
@@ -23,6 +24,7 @@ const paginas = [
   { id: 'habil', label: 'Habil.', Icon: Layers3, page: <Habil /> },
   { id: 'curriculo', label: 'Curríc.', Icon: FileText, page: <Curriculo /> },
   { id: 'perfil', label: 'Perf.', Icon: CircleUserRound, page: <Perfil /> },
+  { id: 'admin', label: 'Admin', Icon: LockKeyhole, page: <Admin /> },
 ] 
 
 function App() {
