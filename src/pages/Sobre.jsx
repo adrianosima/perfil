@@ -1,29 +1,27 @@
 
 import '../../src/App.css'
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { useNavegacao } from "../context/NavegacaoContext";
+import { useAuth } from "../context/AuthContext";
 import { baixarCurriculo } from "../data/baixarCurriculo";
+import { guardarProjetoDisponivel } from '../data/projetosDisponiveis'
 import { registarAgendamento } from '../data/agendamentos'
 
 import { Circle, Download, Info, Locate, Mail, PersonStanding, Send } from "lucide-react";
 
 export default function Sobre() {
     const { irPara } = useNavegacao()
+    const { user, exigirConta } = useAuth()
     const [formularioAberto, setFormularioAberto] = useState(false)
     const [erroFormulario, setErroFormulario] = useState('')
     const [mensagemSucesso, setMensagemSucesso] = useState('')
     const disponibilidadeRef = useRef(null)
-    const formularioRef = useRef(null)
 
     useEffect(() => {
         if (!formularioAberto) return undefined
 
         function fecharAoClicarFora(event) {
-            if (
-                !disponibilidadeRef.current?.contains(event.target) &&
-                !formularioRef.current?.contains(event.target)
-            ) {
+            if (!disponibilidadeRef.current?.contains(event.target)) {
                 setFormularioAberto(false)
             }
         }
@@ -43,22 +41,24 @@ export default function Sobre() {
             telefone: String(dadosFormulario.get('telefone')).trim(),
         }
         const dias = Number(dadosFormulario.get('dias'))
+        const email = String(dadosFormulario.get('email')).trim()
 
-        if (Object.values(dados).some((valor) => !valor) || !Number.isInteger(dias) || dias < 1) {
+        if (Object.values(dados).some((valor) => !valor) || !email || !Number.isInteger(dias) || dias < 1) {
             setErroFormulario('Preencha todos os campos e informe pelo menos 1 dia.')
             return
         }
 
-        const resultado = registarAgendamento(dados, dias)
+        const resultado = guardarProjetoDisponivel(dados, dias)
         if (resultado.erro) {
             setErroFormulario(resultado.erro)
             return
         }
 
+        registarAgendamento({ ...dados, email }, dias)
         formulario.reset()
         setFormularioAberto(false)
         setErroFormulario('')
-        setMensagemSucesso('Cadastro realizado. O projeto está em Perfil, nos agendamentos.')
+        setMensagemSucesso('Cadastro realizado com sucesso.')
     }
 
     return (
@@ -98,7 +98,7 @@ export default function Sobre() {
                 </div>
                 <div className='iconCard'>
                     <Mail className='icon' /><div><h3>E-mail</h3>
-                        <a className='linkEmail' href='adrianomiguelsimao2@gmail.com'>adrianomiguelsimao2@gmail.com</a></div>
+                        <a className='linkEmail' href='mailto:adrianomiguelsimao2@gmail.com'>adrianomiguelsimao2@gmail.com</a></div>
                 </div>
                 <div className='iconCard'>
                     <PersonStanding className='icon' /><div><h3>Disponível  para</h3>
@@ -110,17 +110,17 @@ export default function Sobre() {
                         type='button'
                         aria-expanded={formularioAberto}
                         aria-controls='formulario-projeto'
-                        onClick={() => {
+                        onClick={() => exigirConta(() => {
                             setFormularioAberto((aberto) => !aberto)
                             setErroFormulario('')
                             setMensagemSucesso('')
-                        }}
+                        })}
                     >
                         <Circle size={12} className='iconCircle' /><p>Disponível</p>
                     </button>
                     {mensagemSucesso && <p className='availability-feedback' role='status'>{mensagemSucesso}</p>}
-                    {formularioAberto && createPortal(
-                        <form ref={formularioRef} id='formulario-projeto' className='availability-form' onSubmit={cadastrarProjeto}>
+                    {formularioAberto && (
+                        <form id='formulario-projeto' className='availability-form' onSubmit={cadastrarProjeto}>
                             <h3>Cadastrar projecto</h3>
                             <label>
                                 Nome do projecto
@@ -131,23 +131,26 @@ export default function Sobre() {
                                 <textarea name='descricao' rows={3} maxLength={1000} required />
                             </label>
                             <label>
-                                Dias disponível
+                                Dias úteis para criar o projeto
                                 <input name='dias' type='number' min='1' step='1' required />
                             </label>
                             <label>
                                 Seu nome
-                                <input name='nomeContacto' type='text' maxLength={100} required />
+                                <input name='nomeContacto' defaultValue={user?.nome ?? ''} type='text' maxLength={100} required />
                             </label>
                             <label>
                                 Número de telemóvel
                                 <input name='telefone' type='tel' autoComplete='tel' maxLength={30} required />
                             </label>
+                            <label>
+                                E-mail
+                                <input name='email' defaultValue={user?.email ?? ''} type='email' autoComplete='email' maxLength={100} required />
+                            </label>
                             {erroFormulario && <p className='availability-feedback erro' role='alert'>{erroFormulario}</p>}
                             <button className='availability-submit' type='submit'>
-                                Enviar<Send size={16} aria-hidden='true' />
+                                Cadastrar projecto <Send size={16} aria-hidden='true' />
                             </button>
-                        </form>,
-                        document.body
+                        </form>
                     )}
                 </div>
             </div>

@@ -11,9 +11,10 @@ import Admin from './pages/Admin'
 import logo from './assets/Aperfil.png'
 import { NavegacaoProvider } from './context/NavegacaoContext'
 import { useFavoritos } from './context/FavoritosContext'
+import { useAuth } from './context/AuthContext'
 import {
-  FolderArchive, Home, Layers3, FileText, User, Circle, CircleUserRound, Mail,
-  Send, FolderGit, ChartArea, Star, Sun, Moon, LockKeyhole
+  FolderArchive, Home, Layers3, FileText, User, Circle, Mail,
+  Send, FolderGit, ChartArea, Star, Sun, Moon, CircleUserRound, LockKeyhole
 } from 'lucide-react'
 
 const paginas = [
@@ -27,9 +28,12 @@ const paginas = [
   { id: 'admin', label: 'Admin', Icon: LockKeyhole, page: <Admin /> },
 ] 
 
+const PROTEGIDAS = ['perfil']   // áreas que exigem conta
+
 function App() {
   const [option, setOption] = useState('inicio')
   const { favs } = useFavoritos()
+  const { user, carregando, exigirConta } = useAuth()
   const [theme, setTheme] = useState(() =>
     localStorage.getItem('theme') ||
     (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
@@ -40,10 +44,18 @@ function App() {
     localStorage.setItem('theme', theme)
   }, [theme])
 
+  // Terminou a sessão dentro de uma área protegida -> volta ao início
+  useEffect(() => {
+    if (!carregando && !user && PROTEGIDAS.includes(option)) setOption('inicio')
+  }, [user, carregando, option])
+
   const atual = paginas.find((p) => p.id === option)
 
+  // Se a área exige conta e não há sessão, mostra o login e abre a área logo depois de entrar
+  const abrir = (id) => (PROTEGIDAS.includes(id) ? exigirConta(() => setOption(id)) : setOption(id))
+
   const irPara = (id) => {
-    setOption(id)
+    abrir(id)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -57,8 +69,8 @@ function App() {
         </div>
 
         <menu>
-          {paginas.map(({ id, label, Icon }) => (
-            <button key={id} onClick={() => setOption(id)} aria-label={label}>
+          {paginas.filter((p) => !p.oculto).map(({ id, label, Icon }) => (
+            <button key={id} onClick={() => abrir(id)} aria-label={label}>
               <Icon className='icon' size={15} strokeWidth={2} />
               <p>{label}</p>
               {id === 'favoritos' && favs.length > 0 && <span className='badge'>{favs.length}</span>}
@@ -82,10 +94,11 @@ function App() {
       <footer>
         <div className='nameAbilit'><h1>Adriano Miguel</h1><Circle size={8} className='icon' /><p>Front-End Developer</p></div>
         <div className='social'>
-            <a href="https://github.com/adrianosima?tab=repositories" target='blank'><FolderGit size={15} /></a>
+          <a href=""><FolderGit size={15} /></a>
           <a href=""><ChartArea size={15} /></a>
           <a href=""><Send size={15} /></a>
           <a href=""><Mail size={15} /></a>
+          <button className='btnAdmin' aria-label='Área do administrador' onClick={() => irPara('admin')}><LockKeyhole size={15} /></button>
         </div>
         <div><h2>Feito por Adriano Miguel</h2></div>
       </footer>

@@ -8,6 +8,8 @@ import './animations.css'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Sobre from './pages/Sobre.jsx'
 import { FavoritosProvider } from './context/FavoritosContext.jsx'
+import { ProjetosProvider } from './context/ProjetosContext.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
 
 const root = createBrowserRouter([
   {
@@ -23,7 +25,11 @@ const root = createBrowserRouter([
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <FavoritosProvider>
-      <RouterProvider router={root} />
+      <ProjetosProvider>
+        <AuthProvider>
+          <RouterProvider router={root} />
+        </AuthProvider>
+      </ProjetosProvider>
     </FavoritosProvider>
   </StrictMode>,
 )

@@ -1,0 +1,234 @@
+/* ===== Login / Cadastro (janela) ===== */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    background: #050b17b3;
+    backdrop-filter: blur(3px);
+    animation: authFade 0.2s ease;
+}
+
+.auth-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    padding: 26px 22px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary, var(--surface));
+    color: var(--text);
+    box-shadow: 0 20px 50px #00000080;
+    animation: authIn 0.25s ease;
+}
+
+@keyframes authFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes authIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.auth-fechar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    padding: 6px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+
+.auth-fechar:hover {
+    color: var(--text);
+    background: var(--border);
+}
+
+.auth-cabeca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.auth-cabeca h2 {
+    font-size: clamp(18px, 1vw + 14px, 22px);
+}
+
+.auth-cabeca p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.auth-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 18px var(--bx);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.auth-campo label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.auth-campo input,
+.auth-senha input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-campo input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px #1AA3D633;
+}
+
+.auth-senha {
+    position: relative;
+}
+
+.auth-senha input {
+    padding-right: 42px;
+}
+
+.auth-senha button {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: flex;
+    padding: 6px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.auth-senha button:hover {
+    color: var(--cyan);
+}
+
+.auth-regras {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: -4px;
+}
+
+.auth-regras li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.auth-regras li.ok {
+    color: #16A34A;
+}
+
+.auth-erro {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #ff8c8c;
+    background: #ff8c8c1a;
+    border: 1px solid #ff8c8c55;
+}
+
+.auth-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--cyan);
+    color: #fff;
+    border: 1px solid var(--cyan);
+    transition: all 0.3s ease;
+}
+
+.auth-btn:hover:not(:disabled) {
+    background: transparent;
+    color: var(--cyan);
+}
+
+.auth-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.auth-troca {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.auth-troca button {
+    background: transparent;
+    color: var(--cyan);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-troca button:hover {
+    text-decoration: underline;
+}
