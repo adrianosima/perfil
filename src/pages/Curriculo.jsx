@@ -95,7 +95,13 @@ export default function Curriculo() {
                         {projetos.map((p) => (
                             <div className="cv-item" key={p.id}>
                                 <h3>{p.titulo}</h3>
-                                <p>{p.descricao}</p>
+                                <p>{p.descricao.trim()}</p>
+                                {p.link && (
+                                    <a href={p.link} target="_blank" rel="noopener noreferrer"
+                                        style={{ fontSize: 12, color: 'var(--accent)', overflowWrap: 'anywhere' }}>
+                                        {p.link.replace(/^https?:\/\//, '')}
+                                    </a>
+                                )}
                                 <div className="cv-chips">
                                     {p.techs.map((t) => <span key={t}>{t}</span>)}
                                 </div>
