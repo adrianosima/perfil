@@ -96,12 +96,32 @@ body {
 [data-theme="light"] .cards {
   background: #EAF0FBCC;
   box-shadow: inset 0px 0px 10px #ffffff;
+  color: #000000;
+}
+
+[data-theme="light"] .cards h2,
+[data-theme="light"] .cards h3,
+[data-theme="light"] .cards p,
+[data-theme="light"] .cards .linkEmail,
+[data-theme="light"] .cards .iconCard .icon,
+[data-theme="light"] .cards .iconCard svg {
+  color: #000000dc;
+}
+
+[data-theme="light"] .cards .iconCard p:hover,
+[data-theme="light"] .cards .iconCard .linkEmail:hover {
+  color: #000000dc;
 }
 
 [data-theme="light"] .cards .btnDisponivel {
   color: var(--btn-available);
   background: var(--btn-available-bg);
   border: 1px solid var(--btn-available-border);
+}
+
+[data-theme="light"] .cards .btnDisponivel p,
+[data-theme="light"] .cards .btnDisponivel svg {
+  color: var(--btn-available);
 }
 
 [data-theme="light"] .stud {
@@ -179,4 +199,29 @@ body {
   background-color: transparent;
   color: var(--primary);
   border: 1px solid var(--primary);
+}
+
+/* Perfil: resumo e cartões de informação */
+[data-theme="light"] .perfil-card,
+[data-theme="light"] .perfil-favs,
+[data-theme="light"] .perfil-info h1,
+[data-theme="light"] .perfil-bio,
+[data-theme="light"] .perfil-desde,
+[data-theme="light"] .perfil-contacto span,
+[data-theme="light"] .perfil-stats strong,
+[data-theme="light"] .perfil-stats span,
+[data-theme="light"] .perfil-favs h2,
+[data-theme="light"] .perfil-favs h3,
+[data-theme="light"] .perfil-favs li p,
+[data-theme="light"] .perfil-vazio p {
+  color: #000000;
+}
+
+[data-theme="light"] .perfil-stats div,
+[data-theme="light"] .perfil-stats svg,
+[data-theme="light"] .perfil-desde svg,
+[data-theme="light"] .perfil-contacto svg,
+[data-theme="light"] .perfil-favs h2 svg,
+[data-theme="light"] .perfil-favs li svg {
+  color: #000000;
 }

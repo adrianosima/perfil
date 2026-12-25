@@ -45,11 +45,7 @@ export default function FormCadastro({ onSucesso, onTrocar }) {
                     value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
             <CampoSenha rotulo="Senha" nome="password" autoComplete="new-password" valor={senha} onChange={setSenha} />
-            <ul className="auth-regras" aria-live="polite">
-                {regras.map((r) => (
-                    <li key={r.texto} className={r.ok ? 'ok' : ''}>{r.ok ? <Check size={13} /> : <X size={13} />} {r.texto}</li>
-                ))}
-            </ul>
+
             <CampoSenha rotulo="Confirmar senha" nome="confirmar" autoComplete="new-password" valor={confirma} onChange={setConfirma} />
             {erro && <p className="auth-erro" role="alert">{erro}</p>}
             <button className="auth-btn" disabled={enviando}><UserPlus size={16} /> {enviando ? 'A criar conta...' : 'Criar conta'}</button>
