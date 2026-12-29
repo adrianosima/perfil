@@ -1,35 +1,48 @@
-// Registo dos projetos agendados (cadastrados no formulário "Disponível").
-// ATENÇÃO: usa o localStorage, ou seja, os dados ficam no navegador de quem os criou.
-// Para o admin ver agendamentos de OUTROS visitantes é preciso trocar estas funções por chamadas a um servidor.
+import { pedir } from '../services/api'
+
+// O servidor é a fonte principal; o localStorage mantém uma cópia para a vista do perfil.
 const CHAVE = 'agendamentos'
 
 const gravar = (lista) => {
     try { localStorage.setItem(CHAVE, JSON.stringify(lista)) } catch { /* armazenamento cheio */ }
 }
 
-export function listarAgendamentos() {
+export function listarAgendamentos(utilizadorId) {
     try {
         const lista = JSON.parse(localStorage.getItem(CHAVE))
-        return Array.isArray(lista) ? lista : []
+        if (!Array.isArray(lista)) return []
+        return utilizadorId === undefined
+            ? lista
+            : lista.filter((a) => a.utilizadorId === String(utilizadorId))
     } catch { return [] }
 }
 
-export function registarAgendamento({ titulo, descricao, nomeContacto, telefone, email }, dias) {
+export async function registarAgendamento({ titulo, descricao, nomeContacto, telefone, email }, dias, utilizadorId) {
     const agendamento = {
         id: Date.now(), titulo, descricao, nomeContacto, telefone, email, dias,
         criadoEm: new Date().toISOString(), estado: 'novo',
+        ...(utilizadorId !== undefined && { utilizadorId: String(utilizadorId) }),
     }
 
     try {
-        localStorage.setItem(CHAVE, JSON.stringify([...listarAgendamentos(), agendamento]))
-        return { agendamento, erro: null }
+        await pedir('/api/agendamentos', {
+            metodo: 'POST',
+            corpo: { titulo, descricao, telefone, dias },
+        })
     } catch (erro) {
         console.error('Não foi possível registar o agendamento.', erro)
         return {
             agendamento: null,
-            erro: 'Não foi possível guardar o agendamento neste navegador.',
+            erro: erro?.message || 'Não foi possível enviar o agendamento ao servidor.',
         }
     }
+
+    try {
+        localStorage.setItem(CHAVE, JSON.stringify([...listarAgendamentos(), agendamento]))
+    } catch (erro) {
+        console.warn('O agendamento foi enviado, mas não foi possível atualizar a cópia local.', erro)
+    }
+    return { agendamento, erro: null }
 }
 
 export const atualizarEstado = (id, estado) =>

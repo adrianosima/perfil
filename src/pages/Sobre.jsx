@@ -9,12 +9,17 @@ import { registarAgendamento } from '../data/agendamentos'
 
 import { Circle, Download, Info, Locate, Mail, PersonStanding, Send } from "lucide-react";
 
-export default function Sobre() {
+export default function Sobre({ abrirAgendamento = false, onAgendamentoAberto = () => {} }) {
     const { irPara } = useNavegacao()
     const { user, exigirConta } = useAuth()
+    const nomeUtilizador = [
+        user?.nome, user?.name,
+        user?.fullName, user?.username,
+    ].find((nome) => typeof nome === 'string' && nome.trim())?.trim() || ''
     const [formularioAberto, setFormularioAberto] = useState(false)
     const [erroFormulario, setErroFormulario] = useState('')
     const [mensagemSucesso, setMensagemSucesso] = useState('')
+    const [enviando, setEnviando] = useState(false)
     const disponibilidadeRef = useRef(null)
 
     useEffect(() => {
@@ -30,35 +35,58 @@ export default function Sobre() {
         return () => document.removeEventListener('pointerdown', fecharAoClicarFora)
     }, [formularioAberto])
 
-    function cadastrarProjeto(event) {
+    useEffect(() => {
+        if (!abrirAgendamento) return
+        setFormularioAberto(true)
+        setErroFormulario('')
+        setMensagemSucesso('')
+        onAgendamentoAberto()
+    }, [abrirAgendamento, onAgendamentoAberto])
+
+    async function cadastrarProjeto(event) {
         event.preventDefault()
+        if (enviando) return
         const formulario = event.currentTarget
         const dadosFormulario = new FormData(formulario)
         const dados = {
             titulo: String(dadosFormulario.get('titulo')).trim(),
             descricao: String(dadosFormulario.get('descricao')).trim(),
-            nomeContacto: String(dadosFormulario.get('nomeContacto')).trim(),
             telefone: String(dadosFormulario.get('telefone')).trim(),
         }
         const dias = Number(dadosFormulario.get('dias'))
-        const email = String(dadosFormulario.get('email')).trim()
+        const nomeContacto = nomeUtilizador
+        const email = user?.email?.trim() || ''
 
-        if (Object.values(dados).some((valor) => !valor) || !email || !Number.isInteger(dias) || dias < 1) {
+        if (!nomeContacto || !email) {
+            setErroFormulario('Não foi possível obter o nome e o e-mail da conta. Volta a iniciar sessão.')
+            return
+        }
+        if (Object.values(dados).some((valor) => !valor) || !Number.isInteger(dias) || dias < 1) {
             setErroFormulario('Preencha todos os campos e informe pelo menos 1 dia.')
             return
         }
 
-        const resultado = guardarProjetoDisponivel(dados, dias)
-        if (resultado.erro) {
-            setErroFormulario(resultado.erro)
-            return
-        }
-
-        registarAgendamento({ ...dados, email }, dias)
-        formulario.reset()
-        setFormularioAberto(false)
+        setEnviando(true)
         setErroFormulario('')
-        setMensagemSucesso('Cadastro realizado com sucesso.')
+
+        try {
+            const utilizadorId = String(user.id ?? user.email?.trim().toLowerCase() ?? '')
+            const resultado = await registarAgendamento({ ...dados, nomeContacto, email }, dias, utilizadorId)
+            if (resultado.erro) {
+                setErroFormulario(resultado.erro)
+                return
+            }
+
+            const projetoDisponivel = guardarProjetoDisponivel(dados, dias)
+
+            formulario.reset()
+            setFormularioAberto(false)
+            setMensagemSucesso(projetoDisponivel.erro
+                ? `Agendamento guardado. ${projetoDisponivel.erro}`
+                : 'Agendamento enviado e guardado com sucesso.')
+        } finally {
+            setEnviando(false)
+        }
     }
 
     return (
@@ -121,7 +149,7 @@ export default function Sobre() {
                     {mensagemSucesso && <p className='availability-feedback' role='status'>{mensagemSucesso}</p>}
                     {formularioAberto && (
                         <form id='formulario-projeto' className='availability-form' onSubmit={cadastrarProjeto}>
-                            <h3>Cadastrar projecto</h3>
+                            <h3>Agendar projeto</h3>
                             <label>
                                 Nome do projecto
                                 <input name='titulo' type='text' maxLength={100} required />
@@ -135,20 +163,20 @@ export default function Sobre() {
                                 <input name='dias' type='number' min='1' step='1' required />
                             </label>
                             <label>
-                                Seu nome
-                                <input name='nomeContacto' defaultValue={user?.nome ?? ''} type='text' maxLength={100} required />
+                                Nome do usuário
+                                <input value={nomeUtilizador} type='text' readOnly aria-readonly='true' />
                             </label>
                             <label>
                                 Número de telemóvel
                                 <input name='telefone' type='tel' autoComplete='tel' maxLength={30} required />
                             </label>
                             <label>
-                                E-mail
-                                <input name='email' defaultValue={user?.email ?? ''} type='email' autoComplete='email' maxLength={100} required />
+                                E-mail da conta
+                                <input value={user?.email ?? ''} type='email' readOnly aria-readonly='true' />
                             </label>
                             {erroFormulario && <p className='availability-feedback erro' role='alert'>{erroFormulario}</p>}
-                            <button className='availability-submit' type='submit'>
-                                Cadastrar projecto <Send size={16} aria-hidden='true' />
+                            <button className='availability-submit' type='submit' disabled={enviando}>
+                                {enviando ? 'Enviando...' : 'Enviar pedido'} <Send size={16} aria-hidden='true' />
                             </button>
                         </form>
                     )}

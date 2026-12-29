@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import './App.css'
 import Curriculo from './pages/Curriculo'
 import Homes from './pages/Homes'
@@ -32,6 +32,7 @@ const PROTEGIDAS = ['perfil']   // áreas que exigem conta
 
 function App() {
   const [option, setOption] = useState('inicio')
+  const [abrirFormularioAgendamento, setAbrirFormularioAgendamento] = useState(false)
   const { favs } = useFavoritos()
   const { user, carregando, exigirConta } = useAuth()
   const [theme, setTheme] = useState(() =>
@@ -59,8 +60,23 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const agendarProjeto = () => exigirConta(() => {
+    setOption('sobre')
+    setAbrirFormularioAgendamento(true)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  })
+
+  const fecharPedidoAgendamento = useCallback(() => setAbrirFormularioAgendamento(false), [])
+
+  const paginaAtual = atual?.id === 'sobre'
+    ? <Sobre
+        abrirAgendamento={abrirFormularioAgendamento}
+        onAgendamentoAberto={fecharPedidoAgendamento}
+      />
+    : atual?.page
+
   return (
-    <NavegacaoProvider value={{ irPara }}>
+    <NavegacaoProvider value={{ irPara, agendarProjeto }}>
     <section>
       <nav>
         <div className='brand'>
@@ -88,7 +104,7 @@ function App() {
       </button>
 
       <section className='page' key={option}>
-        {atual?.page}
+        {paginaAtual}
       </section>
 
       <footer>

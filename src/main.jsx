@@ -24,12 +24,12 @@ const root = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <FavoritosProvider>
-      <ProjetosProvider>
-        <AuthProvider>
+    <AuthProvider>
+      <FavoritosProvider>
+        <ProjetosProvider>
           <RouterProvider router={root} />
-        </AuthProvider>
-      </ProjetosProvider>
-    </FavoritosProvider>
+        </ProjetosProvider>
+      </FavoritosProvider>
+    </AuthProvider>
   </StrictMode>,
 )

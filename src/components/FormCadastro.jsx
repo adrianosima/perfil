@@ -47,8 +47,11 @@ export default function FormCadastro({ onSucesso, onTrocar }) {
             <CampoSenha rotulo="Senha" nome="password" autoComplete="new-password" valor={senha} onChange={setSenha} />
 
             <CampoSenha rotulo="Confirmar senha" nome="confirmar" autoComplete="new-password" valor={confirma} onChange={setConfirma} />
+            
             {erro && <p className="auth-erro" role="alert">{erro}</p>}
+
             <button className="auth-btn" disabled={enviando}><UserPlus size={16} /> {enviando ? 'A criar conta...' : 'Criar conta'}</button>
+
             <p className="auth-troca">Já tens conta? <button type="button" onClick={onTrocar}>Entrar</button></p>
         </form>
     )

@@ -2,7 +2,7 @@ import { pedir } from './api'
 import * as mock from './authMock'
 
 // VITE_AUTH_MOCK=true -> contas simuladas no navegador, SÓ para testar o ecrã sem back-end
-const MOCK = import.meta.env.VITE_AUTH_MOCK === 'true'
+const MOCK = import.meta.env.VITE_AUTH_MOCK === 'false'
 
 export const obterSessao = async () =>
     MOCK ? mock.obterSessao() : (await pedir('/api/auth/me', { aceitar401: true }))?.user ?? null
