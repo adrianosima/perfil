@@ -1,60 +1,39 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CalendarCheck, Download, Inbox, Info, LockKeyhole, LogOut, Search, Trash2 } from 'lucide-react'
 import '../admin.css'
-import { adicionarDiasUteis, atualizarEstado, listarAgendamentos, removerAgendamento } from '../data/agendamentos'
+import { adicionarDiasUteis } from '../data/agendamentos'
+import { useAuth } from '../context/AuthContext'
+import { apagar as apagarAg, listarTodos, mudarEstado } from '../services/admin'
 
-const PIN = 'adminPin', SESSAO = 'adminOk'
 const ESTADOS = { novo: 'Novo', contactado: 'Contactado', concluido: 'Concluído' }
-const ler = (k, s = localStorage) => { try { return s.getItem(k) } catch { return null } }
-const gravar = (k, v, s = localStorage) => { try { s.setItem(k, v) } catch { /* ignora */ } }
-const sha = async (t) => {
-    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))
-    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('')
-}
-
-function Entrada({ temPin, onOk }) {
-    const [pin, setPin] = useState('')
-    const [pin2, setPin2] = useState('')
-    const [erro, setErro] = useState('')
-    const enviar = async (e) => {
-        e.preventDefault()
-        if (pin.length < 4) return setErro('O PIN deve ter pelo menos 4 caracteres.')
-        if (!temPin) {
-            if (pin !== pin2) return setErro('Os PINs não coincidem.')
-            gravar(PIN, await sha(pin)); return onOk()
-        }
-        if ((await sha(pin)) === ler(PIN)) onOk(); else setErro('PIN incorreto.')
-    }
-    return (
-        <section className="admin-page">
-            <form className="admin-entrada" onSubmit={enviar}>
-                <div className="admin-cadeado"><LockKeyhole size={28} /></div>
-                <h1>Área do administrador</h1>
-                <p>{temPin ? 'Introduz o teu PIN para ver os projetos agendados.' : 'Primeiro acesso: cria um PIN de administrador.'}</p>
-                <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="PIN" autoComplete="off" />
-                {!temPin && <input type="password" value={pin2} onChange={(e) => setPin2(e.target.value)} placeholder="Repete o PIN" autoComplete="off" />}
-                {erro && <span className="admin-erro" role="alert">{erro}</span>}
-                <button className="admin-btn" type="submit">{temPin ? 'Entrar' : 'Criar PIN e entrar'}</button>
-            </form>
-        </section>
-    )
-}
 
 function Painel({ sair }) {
-    const [lista, setLista] = useState(listarAgendamentos)
+    const [lista, setLista] = useState([])
+    const [carregando, setCarregando] = useState(true)
+    const [erro, setErro] = useState('')
     const [busca, setBusca] = useState('')
     const [filtro, setFiltro] = useState('todos')
     const [apagar, setApagar] = useState(null)
-    const [descricaoAberta, setDescricaoAberta] = useState(null)
     const agora = Date.now()
     const info = (a) => {
         const fim = adicionarDiasUteis(a.criadoEm, a.dias)
         return { ativo: fim.getTime() > agora, fim }
     }
     const estadoDe = (a) => a.estado || 'novo'
-    const recarregar = () => setLista(listarAgendamentos())
-    const mudar = (id, estado) => { atualizarEstado(id, estado); recarregar() }
-    const remover = (id) => { removerAgendamento(id); setApagar(null); recarregar() }
+    const carregar = () => {
+        setCarregando(true); setErro('')
+        listarTodos().then(setLista).catch((e) => setErro(e.message)).finally(() => setCarregando(false))
+    }
+    useEffect(() => { carregar() }, [])
+    const mudar = async (id, estado) => {
+        try { await mudarEstado(id, estado); setLista((l) => l.map((a) => (a.id === id ? { ...a, estado } : a))) }
+        catch (e) { setErro(e.message) }
+    }
+    const remover = async (id) => {
+        try { await apagarAg(id); setLista((l) => l.filter((a) => a.id !== id)) }
+        catch (e) { setErro(e.message) }
+        setApagar(null)
+    }
 
     const visiveis = useMemo(() => lista
         .filter((a) => (filtro === 'todos' || estadoDe(a) === filtro)
@@ -67,7 +46,7 @@ function Painel({ sair }) {
     const exportar = () => {
         const linhas = [['Projeto', 'Descrição', 'Dias úteis', 'Prazo', 'Utilizador', 'Número', 'E-mail', 'Registado em', 'Estado']]
             .concat(lista.map((a) => [a.titulo, a.descricao || '', a.dias, info(a).fim.toLocaleDateString('pt-PT'), a.nomeContacto, a.telefone, a.email || '',
-                new Date(a.criadoEm).toLocaleString('pt-PT'), ESTADOS[estadoDe(a)]]))
+            new Date(a.criadoEm).toLocaleString('pt-PT'), ESTADOS[estadoDe(a)]]))
         const csv = linhas.map((l) => l.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(';')).join('\n')
         const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }))
         const a = document.createElement('a'); a.href = url; a.download = 'agendamentos.csv'; a.click(); URL.revokeObjectURL(url)
@@ -80,7 +59,10 @@ function Painel({ sair }) {
                 <button className="admin-btn sec" onClick={sair}><LogOut size={15} /> Sair</button>
             </div>
 
-            <p className="admin-aviso"><Info size={15} /> Estes dados vêm deste navegador. Agendamentos feitos por outros visitantes só aparecem aqui quando o site tiver um servidor.</p>
+            {import.meta.env.VITE_AUTH_MOCK === 'true' && (
+                <p className="admin-aviso"><Info size={15} /> Modo de teste: os dados vêm do navegador, não do servidor.</p>
+            )}
+            {erro && <p className="api-estado erro" role="alert">{erro}<button onClick={carregar}>Tentar novamente</button></p>}
 
             <div className="admin-stats">
                 <div><strong>{lista.length}</strong><span>Total</span></div>
@@ -103,36 +85,19 @@ function Painel({ sair }) {
                 <button className="admin-btn sec" onClick={exportar} disabled={!lista.length}><Download size={15} /> CSV</button>
             </div>
 
-            {visiveis.length === 0 ? (
+            {carregando ? (
+                <p className="api-estado">A carregar agendamentos...</p>
+            ) : visiveis.length === 0 ? (
                 <div className="admin-vazio"><Inbox size={28} /><p>{lista.length ? 'Nenhum resultado para este filtro.' : 'Ainda não há projetos agendados.'}</p></div>
             ) : visiveis.map((a) => {
                 const { ativo, fim } = info(a)
                 return (
                     <article className="admin-item" key={a.id}>
                         <div className="admin-item-topo">
-                            <div
-                                className="admin-item-projeto"
-                                onMouseLeave={() => setDescricaoAberta((id) => id === a.id ? null : id)}
-                            >
-                                <h2>
-                                    <button
-                                        className="admin-item-titulo"
-                                        type="button"
-                                        aria-expanded={descricaoAberta === a.id}
-                                        aria-controls={`admin-desc-${a.id}`}
-                                        onClick={() => setDescricaoAberta((id) => id === a.id ? null : a.id)}
-                                    >
-                                        {a.titulo}
-                                    </button>
-                                </h2>
-                                {descricaoAberta === a.id && (
-                                    <div className="admin-desc-popover" id={`admin-desc-${a.id}`}>
-                                        {a.descricao || 'Sem descrição registada.'}
-                                    </div>
-                                )}
-                            </div>
+                            <h2>{a.titulo}</h2>
                             <span className={`admin-estado ${estadoDe(a)}`}>{ESTADOS[estadoDe(a)]}</span>
                         </div>
+                        <p className="admin-desc">{a.descricao || 'Sem descrição registada.'}</p>
                         <dl className="admin-campos">
                             <div><dt>Dias úteis para criação</dt><dd>{a.dias} {a.dias === 1 ? 'dia útil' : 'dias úteis'} · {ativo ? 'prazo até' : 'terminou em'} {fim.toLocaleDateString('pt-PT')}</dd></div>
                             <div><dt>Nome do utilizador</dt><dd>{a.nomeContacto}</dd></div>
@@ -161,7 +126,30 @@ function Painel({ sair }) {
 }
 
 export default function Admin() {
-    const [ok, setOk] = useState(() => ler(SESSAO, sessionStorage) === '1')
-    if (!ok) return <Entrada temPin={!!ler(PIN)} onOk={() => { gravar(SESSAO, '1', sessionStorage); setOk(true) }} />
-    return <Painel sair={() => { try { sessionStorage.removeItem(SESSAO) } catch { /* ignora */ } setOk(false) }} />
+    const { user, sair, abrirAuth } = useAuth()
+    // O servidor é quem decide quem é admin; aqui só escolhemos o que mostrar
+    if (!user) {
+        return (
+            <section className="admin-page">
+                <div className="admin-entrada">
+                    <div className="admin-cadeado"><LockKeyhole size={28} /></div>
+                    <h1>Área do administrador</h1>
+                    <p>Inicia sessão com a conta de administrador.</p>
+                    <button className="admin-btn" onClick={() => abrirAuth('login')}>Entrar</button>
+                </div>
+            </section>
+        )
+    }
+    if (!user.admin) {
+        return (
+            <section className="admin-page">
+                <div className="admin-entrada">
+                    <div className="admin-cadeado"><LockKeyhole size={28} /></div>
+                    <h1>Acesso restrito</h1>
+                    <p>Esta área é só para o administrador do site.</p>
+                </div>
+            </section>
+        )
+    }
+    return <Painel sair={sair} />
 }

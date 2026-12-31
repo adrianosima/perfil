@@ -19,7 +19,13 @@ export function listarAgendamentos(utilizadorId) {
 
 export async function registarAgendamento({ titulo, descricao, nomeContacto, telefone, email }, dias, utilizadorId) {
     const agendamento = {
-        id: Date.now(), titulo, descricao, nomeContacto, telefone, email, dias,
+        id: Date.now(),
+        titulo,
+        descricao,
+        nomeContacto,
+        telefone,
+        email,
+        dias,
         criadoEm: new Date().toISOString(), estado: 'novo',
         ...(utilizadorId !== undefined && { utilizadorId: String(utilizadorId) }),
     }

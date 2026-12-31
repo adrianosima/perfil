@@ -4,57 +4,20 @@ import '../perfil.css'
 import '../popover.css'
 import { usePopover } from '../hooks/usePopover'
 import { useProjetos } from '../context/ProjetosContext'
-import { listarAgendamentos } from '../data/agendamentos'
+import { listarMeusAgendamentos } from '../services/agendamentos'
+import { guardarPerfil, obterPerfil } from '../services/perfil'
 import { useFavoritos } from '../context/FavoritosContext'
 import { useNavegacao } from '../context/NavegacaoContext'
 import { useAuth } from '../context/AuthContext'
 
-const CHAVE = 'perfil:'
-
-const CORES = [
-    '#486AF5', '#1AA3D6',
-    '#669CF8', '#EC502A',
-    '#EFD135'
-]
-
-const padrao = {
-    nome: '',
-    bio: '',
-    cor: CORES[0],
-    foto: '',
-    telefone: '',
-    email: '',
-    desde: ''
-}
-
-function primeiroEUltimoNome(nome) {
-    const partes = nome.trim().split(/\s+/).filter(Boolean)
-    return partes.length > 1 ? `${partes[0]} ${partes[partes.length - 1]}` : partes[0] || ''
-}
-
-function nomeDaConta(user) {
-    const nome = [
-        user.nome, user.name,
-        user.fullName, user.username
-    ]
-        .find((valor) => typeof valor === 'string' && valor.trim())
-    return nome ? primeiroEUltimoNome(nome) : ''
-}
-
-function carregar(user, chave) {
-    const agora = new Date().toISOString()
-    try {
-        const p = { ...padrao, ...JSON.parse(localStorage.getItem(chave)) }
-        return { ...p, nome: primeiroEUltimoNome(p.nome) || nomeDaConta(user), desde: p.desde || agora }
-    } catch { return { ...padrao, nome: nomeDaConta(user), desde: agora } }
-}
+const CORES = ['#486AF5', '#1AA3D6', '#669CF8', '#EC502A', '#EFD135']
+const padrao = { nome: '', bio: '', cor: CORES[0], foto: '', telefone: '', email: '' }
 
 // Recorta ao centro e reduz a foto para 256px (poupa espaço no armazenamento)
 function reduzirImagem(file) {
     return new Promise((resolve, reject) => {
         const img = new Image()
         const url = URL.createObjectURL(file)
-
         img.onload = () => {
             const t = 256, s = Math.min(img.width, img.height)
             const c = document.createElement('canvas')
@@ -63,7 +26,6 @@ function reduzirImagem(file) {
             URL.revokeObjectURL(url)
             resolve(c.toDataURL('image/jpeg', 0.85))
         }
-
         img.onerror = reject
         img.src = url
     })
@@ -75,8 +37,7 @@ function ItemAgendado({ a }) {
     const data = new Date(a.criadoEm).toLocaleDateString('pt-PT')
     const abrir = (e) => { if (!e.target.closest('button')) setAberto((v) => !v) }
     const teclado = (e) => {
-        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' '))
-        { e.preventDefault(); setAberto((v) => !v) }
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setAberto((v) => !v) }
     }
     return (
         <li className={`perfil-item ${aberto ? 'aberto' : ''}`} onClick={abrir} onKeyDown={teclado} tabIndex={0} aria-expanded={aberto}>
@@ -103,34 +64,43 @@ function PerfilConteudo({ user }) {
     const { sair } = useAuth()
     const { favs, toggle } = useFavoritos()
     const { projetos } = useProjetos()
-    const { irPara, agendarProjeto } = useNavegacao()
-    const utilizadorId = String(user.id ?? user.email?.trim().toLowerCase() ?? '')
-    const chave = `${CHAVE}${encodeURIComponent(utilizadorId)}`
-    const [perfil, setPerfil] = useState(() => carregar(user, chave))
-    const [rasc, setRasc] = useState(perfil)
+    const { irPara } = useNavegacao()
+    const [perfil, setPerfil] = useState(padrao)
+    const [rasc, setRasc] = useState(padrao)
     const [editando, setEditando] = useState(false)
     const [aviso, setAviso] = useState('')
-    const [agendados] = useState(() => listarAgendamentos(utilizadorId))
+    const [aGuardar, setAGuardar] = useState(false)
+    const [agendados, setAgendados] = useState([])
 
+    // Agendamentos da conta
+    useEffect(() => { listarMeusAgendamentos().then(setAgendados).catch(() => {}) }, [user])
+
+    // Carrega os dados do perfil guardados na conta (back-end)
     useEffect(() => {
-        try { localStorage.setItem(chave, JSON.stringify(perfil)) }
-        catch { setAviso('Não foi possível guardar (armazenamento cheio).') }
-    }, [chave, perfil])
+        obterPerfil(user).then(setPerfil).catch((e) => setAviso(e.message))
+    }, [user])
 
     const dados = editando ? rasc : perfil
-    const nome = primeiroEUltimoNome(dados.nome) || nomeDaConta(user)
-    const iniciais = nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase()
+    const iniciais = dados.nome.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase()
     const telefone = dados.telefone || agendados.at(-1)?.telefone || ''
     const favoritos = projetos.filter((p) => favs.includes(p.id))
-    const dias = Math.max(1, Math.ceil((Date.now() - new Date(perfil.desde)) / 86400000))
-    const desde = new Date(perfil.desde).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })
+    const inicio = user.criadoEm ? new Date(user.criadoEm) : new Date()
+    const dias = Math.max(1, Math.ceil((Date.now() - inicio) / 86400000))
+    const desde = inicio.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })
 
     const abrir = () => { setRasc(perfil); setAviso(''); setEditando(true) }
-    const guardar = (e) => {
+    const guardar = async (e) => {
         e.preventDefault()
-        setPerfil({ ...rasc, nome: primeiroEUltimoNome(rasc.nome), bio: rasc.bio.trim() })
-        setEditando(false)
-        setAviso('Perfil guardado.')
+        if (aGuardar) return
+        setAGuardar(true); setAviso('')
+        try {
+            setPerfil(await guardarPerfil(user, { ...rasc, nome: rasc.nome.trim(), bio: rasc.bio.trim() }))
+            setEditando(false)
+            setAviso('Perfil guardado.')
+        } catch (err) {
+            setAviso(err.message)               // continua em edição para tentar de novo
+        }
+        setAGuardar(false)
     }
     const escolherFoto = async (e) => {
         const f = e.target.files?.[0]
@@ -139,10 +109,17 @@ function PerfilConteudo({ user }) {
         try { const foto = await reduzirImagem(f); setRasc((r) => ({ ...r, foto })) }
         catch { setAviso('Escolhe uma imagem válida.') }
     }
-    const apagar = () => {
-        const novo = { ...padrao, desde: perfil.desde }
-        setPerfil(novo); setRasc(novo); setEditando(false)
-        setAviso('Dados do perfil apagados.')
+    const apagar = async () => {
+        if (aGuardar) return
+        setAGuardar(true)
+        try {
+            const novo = await guardarPerfil(user, padrao)
+            setPerfil(novo); setRasc(novo); setEditando(false)
+            setAviso('Dados do perfil apagados.')
+        } catch (err) {
+            setAviso(err.message)
+        }
+        setAGuardar(false)
     }
 
     return (
@@ -155,7 +132,7 @@ function PerfilConteudo({ user }) {
                             : iniciais || <UserRound size={40} />}
                     </div>
                     <div className="perfil-info">
-                        <h1>{nome}</h1>
+                        <h1>{dados.nome || user.nome}</h1>
                         <p className="perfil-bio">{dados.bio || 'Adiciona uma breve descrição sobre ti.'}</p>
                         <span className="perfil-desde"><Mail size={14} /> {user.email}</span>
                         <span className="perfil-desde"><CalendarDays size={14} /> Perfil criado em {desde}</span>
@@ -173,21 +150,9 @@ function PerfilConteudo({ user }) {
                 </div>
 
                 <div className="perfil-stats">
-                    <div>
-                        <Star size={18} />
-                        <strong>{favoritos.length}</strong>
-                        <span>Favoritos</span>
-                    </div>
-                    <div>
-                        <CalendarCheck size={18} />
-                        <strong>{agendados.length}</strong>
-                        <span>Agendados</span>
-                    </div>
-                    <div>
-                        <CalendarDays size={18} />
-                        <strong>{dias}</strong>
-                        <span>{dias === 1 ? 'Dia' : 'Dias'}</span>
-                    </div>
+                    <div><Star size={18} /><strong>{favoritos.length}</strong><span>Favoritos</span></div>
+                    <div><CalendarCheck size={18} /><strong>{agendados.length}</strong><span>Agendados</span></div>
+                    <div><CalendarDays size={18} /><strong>{dias}</strong><span>{dias === 1 ? 'Dia' : 'Dias'}</span></div>
                 </div>
 
                 {editando && (
@@ -229,12 +194,8 @@ function PerfilConteudo({ user }) {
                             )}
                         </div>
                         <div className="perfil-linha fim">
-                            <button type="button" className="perfil-btn perigo" onClick={apagar}>
-                                <Trash2 size={15} /> Apagar dados
-                            </button>
-                            <button type="submit" className="perfil-btn">
-                                <Save size={15} /> Guardar
-                            </button>
+                            <button type="button" className="perfil-btn perigo" onClick={apagar}><Trash2 size={15} /> Apagar dados</button>
+                            <button type="submit" className="perfil-btn" disabled={aGuardar}><Save size={15} /> {aGuardar ? 'A guardar...' : 'Guardar'}</button>
                         </div>
                     </form>
                 )}
@@ -242,12 +203,10 @@ function PerfilConteudo({ user }) {
             </article>
 
             <section className="perfil-favs">
-                <h2><CalendarCheck size={16} />Meus agendamentos</h2>
+                <h2><CalendarCheck size={16} /> Meus agendamentos</h2>
                 {agendados.length > 0 ? (
                     <>
-                        <p className="perfil-estado"><Check size={14} />
-                            Já agendaste {agendados.length} {agendados.length === 1 ? 'projeto' : 'projetos'}.
-                        </p>
+                        <p className="perfil-estado"><Check size={14} /> Já agendaste {agendados.length} {agendados.length === 1 ? 'projeto' : 'projetos'}.</p>
                         <ul>
                             {[...agendados].reverse().map((a) => <ItemAgendado key={a.id} a={a} />)}
                         </ul>
@@ -255,9 +214,7 @@ function PerfilConteudo({ user }) {
                 ) : (
                     <div className="perfil-vazio">
                         <p>Ainda não agendaste nenhum projeto.</p>
-                            <button className="perfil-btn" onClick={agendarProjeto}>
-                                Agendar projeto <ArrowUpRight size={15} />
-                            </button>
+                        <button className="perfil-btn" onClick={() => irPara('sobre')}>Agendar projeto <ArrowUpRight size={15} /></button>
                     </div>
                 )}
             </section>
@@ -276,9 +233,7 @@ function PerfilConteudo({ user }) {
                 ) : (
                     <div className="perfil-vazio">
                         <p>Ainda não guardaste nenhum projeto.</p>
-                            <button className="perfil-btn" onClick={() => irPara('projetos')}>
-                                Ver projetos <ArrowUpRight size={15} />
-                            </button>
+                        <button className="perfil-btn" onClick={() => irPara('projetos')}>Ver projetos <ArrowUpRight size={15} /></button>
                     </div>
                 )}
             </section>
@@ -289,7 +244,5 @@ function PerfilConteudo({ user }) {
 // O perfil só existe para quem tem sessão iniciada
 export default function Perfil() {
     const { user } = useAuth()
-    return user
-        ? <PerfilConteudo key={String(user.id ?? user.email?.trim().toLowerCase() ?? '')} user={user} />
-        : null
+    return user ? <PerfilConteudo user={user} /> : null
 }

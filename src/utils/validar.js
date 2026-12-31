@@ -6,3 +6,5 @@ export const regrasSenha = (s) => [
     { ok: /[A-Za-z]/.test(s), texto: 'Pelo menos uma letra' },
     { ok: /\d/.test(s), texto: 'Pelo menos um número' },
 ]
+
+export const telefoneValido = (t) => /^\+?[\d\s().-]{7,20}$/.test(t) && (t.match(/\d/g) || []).length >= 7

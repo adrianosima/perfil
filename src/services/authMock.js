@@ -7,7 +7,7 @@ const ler = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v } 
 const esperar = (ms = 400) => new Promise((r) => setTimeout(r, ms))
 const hash = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))]
     .map((x) => x.toString(16).padStart(2, '0')).join('')
-const publico = ({ id, nome, email }) => ({ id, nome, email })
+const publico = ({ id, nome, email, criadoEm, admin }) => ({ id, nome, email, criadoEm, admin: !!admin })
 
 export async function obterSessao() { await esperar(150); return ler(S, null) }
 
@@ -15,7 +15,7 @@ export async function cadastrar({ nome, email, senha }) {
     await esperar()
     const lista = ler(U, [])
     if (lista.some((u) => u.email === email)) throw new ErroApi('Já existe uma conta com este e-mail.', 409)
-    const u = { id: Date.now(), nome, email, h: await hash(senha + email) }
+    const u = { id: Date.now(), nome, email, criadoEm: new Date().toISOString(), admin: email === 'admin@teste.com', h: await hash(senha + email) }
     localStorage.setItem(U, JSON.stringify([...lista, u]))
     localStorage.setItem(S, JSON.stringify(publico(u)))
     return publico(u)

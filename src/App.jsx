@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import Curriculo from './pages/Curriculo'
 import Homes from './pages/Homes'
@@ -28,11 +28,10 @@ const paginas = [
   { id: 'admin', label: 'Admin', Icon: LockKeyhole, page: <Admin /> },
 ] 
 
-const PROTEGIDAS = ['perfil']   // áreas que exigem conta
+const PROTEGIDAS = ['perfil', 'admin']   // áreas que exigem conta
 
 function App() {
   const [option, setOption] = useState('inicio')
-  const [abrirFormularioAgendamento, setAbrirFormularioAgendamento] = useState(false)
   const { favs } = useFavoritos()
   const { user, carregando, exigirConta } = useAuth()
   const [theme, setTheme] = useState(() =>
@@ -47,7 +46,7 @@ function App() {
 
   // Terminou a sessão dentro de uma área protegida -> volta ao início
   useEffect(() => {
-    if (!carregando && !user && PROTEGIDAS.includes(option)) setOption('inicio')
+    if (!carregando && PROTEGIDAS.includes(option) && !(option === 'admin' ? user?.admin : user)) setOption('inicio')
   }, [user, carregando, option])
 
   const atual = paginas.find((p) => p.id === option)
@@ -60,23 +59,8 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const agendarProjeto = () => exigirConta(() => {
-    setOption('sobre')
-    setAbrirFormularioAgendamento(true)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  })
-
-  const fecharPedidoAgendamento = useCallback(() => setAbrirFormularioAgendamento(false), [])
-
-  const paginaAtual = atual?.id === 'sobre'
-    ? <Sobre
-        abrirAgendamento={abrirFormularioAgendamento}
-        onAgendamentoAberto={fecharPedidoAgendamento}
-      />
-    : atual?.page
-
   return (
-    <NavegacaoProvider value={{ irPara, agendarProjeto }}>
+    <NavegacaoProvider value={{ irPara }}>
     <section>
       <nav>
         <div className='brand'>
@@ -85,7 +69,7 @@ function App() {
         </div>
 
         <menu>
-          {paginas.filter((p) => !p.oculto).map(({ id, label, Icon }) => (
+          {paginas.filter((p) => !p.oculto && (p.id !== 'admin' || user?.admin)).map(({ id, label, Icon }) => (
             <button key={id} onClick={() => abrir(id)} aria-label={label}>
               <Icon className='icon' size={15} strokeWidth={2} />
               <p>{label}</p>
@@ -104,7 +88,7 @@ function App() {
       </button>
 
       <section className='page' key={option}>
-        {paginaAtual}
+        {atual?.page}
       </section>
 
       <footer>
@@ -114,7 +98,6 @@ function App() {
           <a href=""><ChartArea size={15} /></a>
           <a href=""><Send size={15} /></a>
           <a href=""><Mail size={15} /></a>
-          <button className='btnAdmin' aria-label='Área do administrador' onClick={() => irPara('admin')}><LockKeyhole size={15} /></button>
         </div>
         <div><h2>Feito por Adriano Miguel</h2></div>
       </footer>
