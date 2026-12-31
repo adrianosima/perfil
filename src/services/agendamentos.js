@@ -6,9 +6,15 @@ const MOCK = import.meta.env.VITE_AUTH_MOCK === 'true'
 
 // O que a API devolve (snake_case) -> formato usado pelo site
 export const normalizar = (a) => ({
-    id: a.id, titulo: a.titulo, descricao: a.descricao ?? '', dias: a.dias_uteis ?? a.dias,
-    nomeContacto: a.nome ?? a.nomeContacto ?? '', telefone: a.telefone ?? '', email: a.email ?? '',
-    criadoEm: a.criado_em ?? a.criadoEm, estado: a.estado ?? 'novo',
+    id: a.id,
+    titulo: a.titulo,
+    descricao: a.descricao ?? '',
+    dias: a.dias_uteis ?? a.dias,
+    nomeContacto: a.nome ?? a.nomeContacto ?? '',
+    telefone: a.telefone ?? '',
+    email: a.email ?? '',
+    criadoEm: a.criado_em ?? a.criadoEm,
+    estado: a.estado ?? 'novo',
 })
 
 // POST /api/agendamentos — quem agenda é a conta da sessão (cookie); o back ignora nome/e-mail do corpo

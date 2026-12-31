@@ -1,18 +1,12 @@
 
 import '../../src/App.css'
-import { useState } from 'react'
 import { useNavegacao } from "../context/NavegacaoContext";
-import { useAuth } from "../context/AuthContext";
 import { baixarCurriculo } from "../data/baixarCurriculo";
-import AgendarModal from '../components/AgendarModal'
 
 import { Circle, Download, Info, Locate, Mail, PersonStanding } from "lucide-react";
 
 export default function Sobre() {
-    const { irPara } = useNavegacao()
-    const { exigirConta } = useAuth()
-    const [agendando, setAgendando] = useState(false)
-    const [mensagemSucesso, setMensagemSucesso] = useState('')
+    const { irPara, agendarProjeto, mensagemSucesso } = useNavegacao()
 
     return (
         <section className='contentSection color-sobre'>
@@ -62,17 +56,11 @@ export default function Sobre() {
                         className='btnDisponivel'
                         type='button'
                         aria-haspopup='dialog'
-                        onClick={() => exigirConta(() => { setMensagemSucesso(''); setAgendando(true) })}
+                        onClick={agendarProjeto}
                     >
                         <Circle size={12} className='iconCircle' /><p>Disponível</p>
                     </button>
                     {mensagemSucesso && <p className='availability-feedback' role='status'>{mensagemSucesso}</p>}
-                    {agendando && (
-                        <AgendarModal
-                            onFechar={() => setAgendando(false)}
-                            onSucesso={() => { setAgendando(false); setMensagemSucesso('Agendamento enviado com sucesso.') }}
-                        />
-                    )}
                 </div>
             </div>
         </section>

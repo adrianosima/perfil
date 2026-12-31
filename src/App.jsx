@@ -8,6 +8,7 @@ import Favoritos from './pages/Favoritos'
 import Habil from './pages/Habil'
 import Perfil from './pages/Perfil'
 import Admin from './pages/Admin'
+import AgendarModal from './components/AgendarModal'
 import logo from './assets/Aperfil.png'
 import { NavegacaoProvider } from './context/NavegacaoContext'
 import { useFavoritos } from './context/FavoritosContext'
@@ -28,10 +29,12 @@ const paginas = [
   { id: 'admin', label: 'Admin', Icon: LockKeyhole, page: <Admin /> },
 ] 
 
-const PROTEGIDAS = ['perfil', 'admin']   // áreas que exigem conta
+const PROTEGIDAS = ['favoritos', 'perfil', 'admin']   // áreas que exigem conta
 
 function App() {
   const [option, setOption] = useState('inicio')
+  const [agendando, setAgendando] = useState(false)
+  const [mensagemSucesso, setMensagemSucesso] = useState('')
   const { favs } = useFavoritos()
   const { user, carregando, exigirConta } = useAuth()
   const [theme, setTheme] = useState(() =>
@@ -59,8 +62,13 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const agendarProjeto = () => exigirConta(() => {
+    setMensagemSucesso('')
+    setAgendando(true)
+  })
+
   return (
-    <NavegacaoProvider value={{ irPara }}>
+    <NavegacaoProvider value={{ irPara, agendarProjeto, mensagemSucesso }}>
     <section>
       <nav>
         <div className='brand'>
@@ -101,6 +109,15 @@ function App() {
         </div>
         <div><h2>Feito por Adriano Miguel</h2></div>
       </footer>
+      {agendando && (
+        <AgendarModal
+          onFechar={() => setAgendando(false)}
+          onSucesso={() => {
+            setAgendando(false)
+            setMensagemSucesso('Agendamento enviado com sucesso.')
+          }}
+        />
+      )}
     </section>
     </NavegacaoProvider>
   )

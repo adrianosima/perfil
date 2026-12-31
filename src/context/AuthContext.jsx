@@ -18,13 +18,13 @@ export function AuthProvider({ children }) {
     const abrirAuth = useCallback((m = 'login', acao = null) => { depois.current = acao; setModo(m) }, [])
     const fechar = useCallback(() => { depois.current = null; setModo(null) }, [])
     // Executa a ação se houver conta; senão mostra o login e executa-a logo depois de entrar
-    const exigirConta = useCallback((acao) => (user ? acao?.() : abrirAuth('login', acao)), [user, abrirAuth])
+    const exigirConta = useCallback((acao) => (user ? acao?.(user) : abrirAuth('login', acao)), [user, abrirAuth])
 
     const concluir = (u) => {
         const acao = depois.current
         depois.current = null
         setUser(u); setModo(null)
-        acao?.()
+        acao?.(u)
     }
     const sair = async () => {
         try { await terminarSessao() } finally { setUser(null) }

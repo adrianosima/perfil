@@ -3,7 +3,7 @@ import { ArrowUpRight, CalendarCheck, CalendarDays, Camera, Check, Info, LogOut,
 import '../perfil.css'
 import '../popover.css'
 import { usePopover } from '../hooks/usePopover'
-import { useProjetos } from '../context/ProjetosContext'
+import { projetos } from '../data/projetos'
 import { listarMeusAgendamentos } from '../services/agendamentos'
 import { guardarPerfil, obterPerfil } from '../services/perfil'
 import { useFavoritos } from '../context/FavoritosContext'
@@ -63,8 +63,7 @@ function ItemAgendado({ a }) {
 function PerfilConteudo({ user }) {
     const { sair } = useAuth()
     const { favs, toggle } = useFavoritos()
-    const { projetos } = useProjetos()
-    const { irPara } = useNavegacao()
+    const { irPara, agendarProjeto } = useNavegacao()
     const [perfil, setPerfil] = useState(padrao)
     const [rasc, setRasc] = useState(padrao)
     const [editando, setEditando] = useState(false)
@@ -214,7 +213,7 @@ function PerfilConteudo({ user }) {
                 ) : (
                     <div className="perfil-vazio">
                         <p>Ainda não agendaste nenhum projeto.</p>
-                        <button className="perfil-btn" onClick={() => irPara('sobre')}>Agendar projeto <ArrowUpRight size={15} /></button>
+                        <button className="perfil-btn" onClick={agendarProjeto}>Agendar projeto <ArrowUpRight size={15} /></button>
                     </div>
                 )}
             </section>
