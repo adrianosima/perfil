@@ -102,10 +102,10 @@ function App() {
       <footer>
         <div className='nameAbilit'><h1>Adriano Miguel</h1><Circle size={8} className='icon' /><p>Front-End Developer</p></div>
         <div className='social'>
-          <a href=""><FolderGit size={15} /></a>
-          <a href=""><ChartArea size={15} /></a>
-          <a href=""><Send size={15} /></a>
-          <a href=""><Mail size={15} /></a>
+            <a className='linkfooter' href=""><FolderGit size={15} /></a>
+            <a className='linkfooter' href=""><ChartArea size={15} /></a>
+            <a className='linkfooter' href=""><Send size={15} /></a>
+            <a className='linkfooter' href=""><Mail size={15} /></a>
         </div>
         <div><h2>Feito por Adriano Miguel</h2></div>
       </footer>
