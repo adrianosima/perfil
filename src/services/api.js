@@ -1,5 +1,5 @@
 // Endereço da API. Em produção defina VITE_API_URL (ficheiro .env) — de preferência https://
-export const API_URL = (import.meta.env.VITE_API_URL || 'https://localhost:8899').replace(/\/$/, '')
+export const API_URL = (import.meta.env.VITE_API_URL).replace(/\/$/, '')
 
 export class ErroApi extends Error {
     constructor(mensagem, status = 0, campos = null) {
