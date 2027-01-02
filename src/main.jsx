@@ -15,7 +15,12 @@ const root = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-  }
+  },
+  {
+    path: "/sobre",
+    element: <Sobre /> 
+    
+  },
 ])
 
 createRoot(document.getElementById('root')).render(

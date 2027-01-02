@@ -1,11 +1,17 @@
-// Endereço da API. Em produção defina VITE_API_URL (ficheiro .env) — de preferência https://
-export const API_URL = (import.meta.env.VITE_API_URL).replace(/\/$/, '')
+// Endereço da API. Em produção defina VITE_API_URL nas variáveis de ambiente — de preferência https://
+export const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
 export class ErroApi extends Error {
     constructor(mensagem, status = 0, campos = null) {
         super(mensagem)
         this.status = status
         this.campos = campos
+    }
+}
+
+function exigirApiConfigurada() {
+    if (!API_URL) {
+        throw new ErroApi('API não configurada. Define VITE_API_URL nas variáveis de ambiente da Vercel.')
     }
 }
 
@@ -17,10 +23,12 @@ const mensagemPorStatus = (s) =>
                     : s >= 500 ? 'O servidor teve um problema. Tenta novamente mais tarde.'
                         : 'Não foi possível concluir o pedido.'
 
-// Pedido JSON com cookie de sessão (HttpOnly) — nunca guardamos tokens no localStorage.
-// O método por omissão é GET. Todo o pedido que NÃO é GET leva corpo JSON (se não houver dados, vai {}),
-// porque muitos back-ends respondem 400/415 quando fazem get_json() e o corpo não existe.
+
+
+
+
 export async function pedir(caminho, { metodo = 'GET', corpo, aceitar401 = false } = {}) {
+    exigirApiConfigurada()
     // Em produção, recusa enviar dados (senhas, cookies) por uma ligação sem HTTPS
     if (import.meta.env.PROD && !API_URL.startsWith('https://')) {
         throw new ErroApi('Ligação insegura bloqueada: a API tem de usar https.')
@@ -58,6 +66,7 @@ export async function pedir(caminho, { metodo = 'GET', corpo, aceitar401 = false
 
 // Projetos são públicos: pedido simples, sem cookies
 export async function getProjetos() {
+    exigirApiConfigurada()
     const resposta = await fetch(`${API_URL}/api/projetos`)
     if (!resposta.ok) throw new Error(`Erro ${resposta.status}`)
     return resposta.json()
