@@ -15,10 +15,6 @@ const root = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-  },
-  {
-    path: "/pages",
-    element: <Sobre />,
   }
 ])
 
