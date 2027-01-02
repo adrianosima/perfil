@@ -3,6 +3,7 @@ import { atualizarEstado, listarAgendamentos, removerAgendamento } from '../data
 import { normalizar } from './agendamentos'
 
 // VITE_AUTH_MOCK=true -> dados do navegador (só para testar sem back-end)
+
 const MOCK = import.meta.env.VITE_AUTH_MOCK === 'true'
 
 // O back só responde a estes pedidos se a conta da sessão for administradora (senão 401/403)

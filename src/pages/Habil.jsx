@@ -84,8 +84,10 @@ export default function Habil() {
                         </div>
                     </div>
                     <div className="carrossel">
+
                         <button className="seta" aria-label="Anterior" hidden={pos.inicio && pos.fim}
                             disabled={pos.inicio} onClick={() => mover(-1)}><ChevronLeft size={18} /></button>
+                        
                         <section className="ferram-tecnologia" ref={trilho} onScroll={atualiza}>
                             {ferramentas.map(({ nome, img, invertDark }) => (
                                 <div className="tecnologia-con" key={nome}>

@@ -57,6 +57,7 @@ export async function pedir(caminho, { metodo = 'GET', corpo, aceitar401 = false
     try { dados = texto ? JSON.parse(texto) : {} } catch { /* resposta que não é JSON (ex.: página HTML de erro) */ }
     if (!r.ok) {
         // Só em desenvolvimento: mostra no console o que o servidor respondeu (nunca o que foi enviado — pode ter senhas)
+        
         if (import.meta.env.DEV) console.warn('[API]', metodo, caminho, r.status, texto.slice(0, 300))
         const msg = dados.erro || dados.error || dados.message || dados.mensagem || dados.detail
         throw new ErroApi(typeof msg === 'string' ? msg : mensagemPorStatus(r.status), r.status, dados.campos || dados.errors || null)
